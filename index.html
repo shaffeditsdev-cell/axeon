@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axeon India redesign preview</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<script>/* decide before first paint: is motion allowed, and should the opening play? */
+(d=>{const ok=!matchMedia("(prefers-reduced-motion:reduce)").matches;if(!ok)return;d.classList.add("mo");let seen=0;try{seen=sessionStorage.getItem("axeon-intro");sessionStorage.setItem("axeon-intro",1)}catch{}if(!seen&&location.hash.length<3&&!document.hidden)d.classList.add("intro")})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 600 600"><circle cx="300" cy="300" r="70"/><circle cx="300" cy="300" r="150"/><circle cx="300" cy="300" r="250"/></svg><span class="in-logo"><img src="img/logow.webp" alt="" width="189" height="64"></span></div>
+<div id="top"></div>
+<main id="main" tabindex="-1"></main>
+<div id="foot"></div>
+<div id="layers"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="content.js"></script>
+<script src="data.js"></script>
+<script src="template-index.js"></script>
+<script src="sections.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
