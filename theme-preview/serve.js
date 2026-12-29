@@ -1,4 +1,4 @@
-/* Local preview of the Shopify theme in this repo, without a Shopify login.
+/* Preview of the Shopify theme in this repo, without a Shopify login. Also runs on Vercel, through ../api/index.js.
    Run:  node theme-preview/serve.js   then open http://localhost:4321/
    Products and articles come from ../old-preview/data.js and content.js. The cart is pretend; checkout, accounts and forms need Shopify. */
 const { Liquid } = require("./liquid.node.js"), http = require("http"), fs = require("fs"), path = require("path");
@@ -38,8 +38,8 @@ const pages = {}, TPL = { "about-us": ["About us", "page.about"], "our-team": ["
 for (const [h, [t]] of Object.entries(TPL)) pages[h] = { handle: h, title: t, url: "/pages/" + h, content: "" };
 for (const [h, v] of Object.entries(K.POLICIES)) pages[h] = { handle: h, title: v[0], url: "/pages/" + h, content: v[1] };
 
-/* ---- pretend cart, one per browser session ---- */
-const carts = new Map(), variantBy = id => P.flatMap(p => p.variants).find(v => v.id === +id);
+/* ---- pretend cart, kept in a cookie as variant.quantity pairs ---- */
+const variantBy = id => P.flatMap(p => p.variants).find(v => v.id === +id);
 const cartOf = lines => { const items = lines.map(l => { const v = variantBy(l.id); return { key: v.id + ":x", variant: v, product: v.product, title: v.product.title, url: `${v.product.url}?variant=${v.id}`, quantity: l.q, final_line_price: v.price * l.q, image: v.product.featured_image, properties: [] } });
   return { items, item_count: items.reduce((a, x) => a + x.quantity, 0), total_price: items.reduce((a, x) => a + x.final_line_price, 0), currency: { iso_code: "INR" }, cart_level_discount_applications: [] } };
 
@@ -91,25 +91,27 @@ const page = async (u, lines) => { const r = route(u), g = globals(u, lines, r.o
 
 /* ---- server ---- */
 const MT = { ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".woff2": "font/woff2" }, JS = "application/json";
-const note = '<!doctype html><meta name="viewport" content="width=device-width"><title>Needs Shopify</title><body style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 24px"><h1>This part needs Shopify</h1><p>Checkout, customer accounts and forms run on Shopify, so they do not work in the local preview. Nothing was sent.</p><p><a href="/">Back to the site</a></p>';
-http.createServer(async (q, a) => {
+const note = '<!doctype html><meta name="viewport" content="width=device-width"><title>Needs Shopify</title><body style="font:20px/1.5 system-ui;max-width:34em;margin:15vh auto;padding:0 24px"><h1>This part needs Shopify</h1><p>Checkout, customer accounts and forms run on Shopify, so they do not work in this preview. Nothing was sent.</p><p><a href="/">Back to the site</a></p>';
+const handler = async (q, a) => {
   const u = new URL(q.url, "http://localhost"), out = (c, b, t = "text/html; charset=utf-8", h = {}) => { a.writeHead(c, { "content-type": t, "cache-control": "no-store", ...h }); a.end(b) };
   try {
     const file = u.pathname.match(/^\/(assets|img)\/([\w./-]+)$/);
     if (file) { const base = file[1] === "assets" ? path.join(R, "assets") : path.join(DATA, "img"), f = path.join(base, file[2]); return f.startsWith(base + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile() ? out(200, fs.readFileSync(f), MT[path.extname(f)] || "application/octet-stream") : out(404, "") }
     if (u.pathname === "/favicon.ico") return out(204, "");
-    let sid = (q.headers.cookie || "").match(/axeon_preview=(\w+)/)?.[1]; if (!sid || !carts.has(sid)) { sid ||= Math.random().toString(36).slice(2); carts.set(sid, []); a.setHeader("set-cookie", `axeon_preview=${sid}; Path=/; HttpOnly; SameSite=Lax`) }
-    const lines = carts.get(sid);
+    const lines = ((q.headers.cookie || "").match(/(?:^|; )axeon_cart=([\d.-]*)/)?.[1] || "").split("-").map(x => x.split(".").map(Number)).filter(([id, n]) => variantBy(id) && n > 0).slice(0, 50).map(([id, n]) => ({ id, q: Math.min(n, 999) }));
+    const keep = () => a.setHeader("set-cookie", `axeon_cart=${lines.map(l => l.id + "." + l.q).join("-")}; Path=/; HttpOnly; SameSite=Lax`);
     if (/^\/(needs-shopify|account)/.test(u.pathname)) return out(200, note);
-    if (q.method === "POST") { let body = ""; for await (const c of q) { body += c; if (body.length > 1e5) return out(413, "") } if (u.pathname === "/cart") return out(200, note);
-      const m = u.pathname.match(/^\/cart\/(add|change)(\.js)?$/); if (!m) return out(404, ""); const f = /json/.test(q.headers["content-type"]) ? JSON.parse(body) : Object.fromEntries(new URLSearchParams(body));
+    if (q.method === "POST") { let body = q.body ?? ""; if (q.body === undefined) for await (const c of q) { body += c; if (body.length > 1e5) return out(413, "") } if (u.pathname === "/cart") return out(200, note);
+      const m = u.pathname.match(/^\/cart\/(add|change)(\.js)?$/); if (!m) return out(404, ""); const f = typeof body === "object" && !Buffer.isBuffer(body) ? body : /json/.test(q.headers["content-type"]) ? JSON.parse(body) : Object.fromEntries(new URLSearchParams(String(body)));
       if (m[1] === "add") for (const i of f.items || [f]) { const v = variantBy(i.id); if (!v?.available) return out(422, JSON.stringify({ description: L.product.sold_out }), JS); const l = lines.find(l => l.id === v.id), n = Math.max(1, +i.quantity || 1); l ? l.q += n : lines.unshift({ id: v.id, q: n }) }
       else { const i = lines.findIndex(l => l.id === parseInt(f.id)); if (i > -1) +f.quantity > 0 ? lines[i].q = Math.floor(+f.quantity) : lines.splice(i, 1) }
-      if (!m[2]) return out(302, "", undefined, { location: "/cart" }); const at = new URL(f.sections_url || "/", "http://localhost"), S = {}; for (const id of String(f.sections || "").split(",").filter(Boolean)) S[id] = await one(id, at, lines); return out(200, JSON.stringify({ sections: S }), JS) }
+      keep(); if (!m[2]) return out(302, "", undefined, { location: "/cart" }); const at = new URL(f.sections_url || "/", "http://localhost"), S = {}; for (const id of String(f.sections || "").split(",").filter(Boolean)) S[id] = await one(id, at, lines); return out(200, JSON.stringify({ sections: S }), JS) }
     if (u.pathname === "/search/suggest") { const w = u.searchParams.get("q") || ""; return out(200, await one("predictive-search", u, lines, route(new URL("/", u)), { predictive_search: { performed: true, terms: w, resources: { products: hits(w).slice(0, 10) } } })) }
     if (u.pathname === "/recommendations/products") { const p = P.find(p => p.id === +u.searchParams.get("product_id")), id = u.searchParams.get("section_id"); if (!p) return out(404, ""); const l = P.filter(x => x !== p && x.available).sort((x, y) => (y.src.cat === p.src.cat) - (x.src.cat === p.src.cat)).slice(0, 4); return out(200, await one(id, u, lines, route(new URL(p.url, u)), { recommendations: { performed: true, products: l, products_count: l.length } })) }
     if (u.searchParams.has("sections")) { const S = {}; for (const id of u.searchParams.get("sections").split(",")) S[id] = await one(id, u, lines); return out(200, JSON.stringify(S), JS) }
     if (u.searchParams.has("section_id")) return out(200, await one(u.searchParams.get("section_id"), u, lines));
     const [c, h] = await page(u, lines); out(c, h);
   } catch (x) { console.error(u.pathname, x.message); out(500, "Preview error: " + x.message.replace(/</g, "&lt;"), "text/plain; charset=utf-8") }
-}).listen(PORT, "127.0.0.1", () => console.log(`Axeon theme preview: http://localhost:${PORT}/`));
+};
+if (require.main === module) http.createServer(handler).listen(PORT, "127.0.0.1", () => console.log(`Axeon theme preview: http://localhost:${PORT}/`));
+module.exports = handler;

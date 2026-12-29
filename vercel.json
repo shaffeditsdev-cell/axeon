@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{config,layout,locales,sections,snippets,templates,theme-preview,old-preview}/*.{js,json,liquid}"
+    }
+  },
+  "rewrites": [
+    { "source": "/img/:path*", "destination": "/old-preview/img/:path*" },
+    { "source": "/(.*)", "destination": "/api" }
+  ]
+}
