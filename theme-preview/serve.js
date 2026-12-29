@@ -1,10 +1,10 @@
-/* Local preview of the Shopify theme in ../axeon-theme-trio, without a Shopify login.
+/* Local preview of the Shopify theme in this repo, without a Shopify login.
    Run:  node theme-preview/serve.js   then open http://localhost:4321/
-   Products and articles come from ../data.js and ../content.js. The cart is pretend; checkout, accounts and forms need Shopify. */
+   Products and articles come from ../old-preview/data.js and content.js. The cart is pretend; checkout, accounts and forms need Shopify. */
 const { Liquid } = require("./liquid.node.js"), http = require("http"), fs = require("fs"), path = require("path");
-const ROOT = path.resolve(__dirname, ".."), R = path.join(ROOT, "axeon-theme-trio"), PORT = +process.env.PORT || 4321;
+const R = path.resolve(__dirname, ".."), DATA = path.join(R, "old-preview"), PORT = +process.env.PORT || 4321;
 const read = f => fs.readFileSync(path.join(R, f), "utf8"), json = f => JSON.parse(read(f));
-const load = (f, names) => new Function(fs.readFileSync(path.join(ROOT, f), "utf8") + `;return{${names}}`)();
+const load = (f, names) => new Function(fs.readFileSync(path.join(DATA, f), "utf8") + `;return{${names}}`)();
 const D = load("data.js", "P,ORDER"), K = load("content.js", "ARTICLES,POLICIES"), L = json("locales/en.default.json");
 const slug = v => String(v ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -96,7 +96,7 @@ http.createServer(async (q, a) => {
   const u = new URL(q.url, "http://localhost"), out = (c, b, t = "text/html; charset=utf-8", h = {}) => { a.writeHead(c, { "content-type": t, "cache-control": "no-store", ...h }); a.end(b) };
   try {
     const file = u.pathname.match(/^\/(assets|img)\/([\w./-]+)$/);
-    if (file) { const base = file[1] === "assets" ? path.join(R, "assets") : path.join(ROOT, "img"), f = path.join(base, file[2]); return f.startsWith(base + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile() ? out(200, fs.readFileSync(f), MT[path.extname(f)] || "application/octet-stream") : out(404, "") }
+    if (file) { const base = file[1] === "assets" ? path.join(R, "assets") : path.join(DATA, "img"), f = path.join(base, file[2]); return f.startsWith(base + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile() ? out(200, fs.readFileSync(f), MT[path.extname(f)] || "application/octet-stream") : out(404, "") }
     if (u.pathname === "/favicon.ico") return out(204, "");
     let sid = (q.headers.cookie || "").match(/axeon_preview=(\w+)/)?.[1]; if (!sid || !carts.has(sid)) { sid ||= Math.random().toString(36).slice(2); carts.set(sid, []); a.setHeader("set-cookie", `axeon_preview=${sid}; Path=/; HttpOnly; SameSite=Lax`) }
     const lines = carts.get(sid);
