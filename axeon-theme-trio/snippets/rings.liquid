@@ -1,0 +1,7 @@
+{% doc %}
+  Slow expanding rings behind artwork.
+  @param {string} size - CSS width of the outer ring
+  @example
+  {% render 'rings', size: '900px' %}
+{% enddoc %}
+<span class="rings" aria-hidden="true"><i style="--s:{{ size }}"></i><i style="--s:{{ size }}"></i><i style="--s:{{ size }}"></i></span>

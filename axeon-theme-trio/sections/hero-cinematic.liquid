@@ -1,0 +1,152 @@
+{%- if section.blocks.size > 0 -%}
+<section class="hero" data-hero="{{ section.settings.autoplay_seconds }}" style="--sec:{{ section.settings.autoplay_seconds }}s" aria-roledescription="carousel" aria-label="{{ 'home.featured' | t }}">
+<div class="hero-in">
+{%- for block in section.blocks -%}
+  {%- assign x = block.settings -%}
+  <div class="sl {% if forloop.first %}on{% endif %}" {% unless forloop.first %}inert{% endunless %} style="--a:{{ x.light }};--b:{{ x.dark }};--c:{{ x.floor }}" {{ block.shopify_attributes }}><div class="wrap">
+    <div class="tx">
+      {%- if forloop.first -%}<h1 class="ht">{{ x.heading }}</h1>{%- else -%}<h2 class="ht">{{ x.heading }}</h2>{%- endif -%}
+      <p>{{ x.text }}</p>
+      <div class="cta"><a class="btn w" data-magnet href="{{ x.link | default: x.product.url | default: routes.all_products_collection_url }}">{{ x.button }}</a><a class="lnk" href="{{ routes.all_products_collection_url }}">{{ 'home.see_all' | t }}</a></div>
+    </div>
+    <div class="stage" role="img" aria-label="{{ x.product.title | default: x.tab | escape }}">
+      {%- render 'rings', size: 'min(92vw,58vw + 200px)' -%}
+      <div class="tilt"><div class="float">
+        {%- if x.box != blank or x.box_asset != blank -%}
+          {%- render 'duo', box: x.box, bottle: x.bottle, box_asset: x.box_asset, bottle_asset: x.bottle_asset -%}
+        {%- elsif x.image != blank -%}
+          {%- render 'picture', image: x.image, class: 'one', alt: '', eager: forloop.first -%}
+        {%- elsif x.product != blank -%}
+          {%- render 'product-img', product: x.product, class: 'one', alt: '', eager: forloop.first -%}
+        {%- endif -%}
+      </div></div>
+    </div>
+  </div></div>
+{%- endfor -%}
+</div>
+<div class="hctl"><div class="wrap">{% for block in section.blocks %}<button type="button" data-s="{{ forloop.index0 }}" {% if forloop.first %}aria-current="true"{% endif %}>{{ block.settings.tab }}</button>{% endfor %}<button type="button" class="ico" data-pause aria-label="{{ 'home.pause' | t }}" data-play-label="{{ 'home.play' | t }}" data-pause-label="{{ 'home.pause' | t }}"><span data-i="pause">{% render 'icon', name: 'pause' %}</span><span data-i="play" hidden>{% render 'icon', name: 'play' %}</span></button></div></div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hero slideshow",
+  "settings": [
+    {
+      "type": "range",
+      "id": "autoplay_seconds",
+      "label": "Seconds per slide",
+      "default": 8,
+      "min": 3,
+      "max": 15,
+      "step": 1,
+      "unit": "s"
+    }
+  ],
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "A handy medicine for the home"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "tab",
+          "label": "Tab label",
+          "default": "Slide"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Button",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link, if not the product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture, if not the product’s"
+        },
+        {
+          "type": "header",
+          "content": "Two-layer picture"
+        },
+        {
+          "type": "image_picker",
+          "id": "box",
+          "label": "Box, transparent"
+        },
+        {
+          "type": "text",
+          "id": "box_asset",
+          "label": "Built-in image name",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "image_picker",
+          "id": "bottle",
+          "label": "Bottle, transparent"
+        },
+        {
+          "type": "text",
+          "id": "bottle_asset",
+          "label": "Built-in image name",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "header",
+          "content": "Colours"
+        },
+        {
+          "type": "color",
+          "id": "light",
+          "label": "Light",
+          "default": "#15925a"
+        },
+        {
+          "type": "color",
+          "id": "dark",
+          "label": "Dark",
+          "default": "#04301f"
+        },
+        {
+          "type": "color",
+          "id": "floor",
+          "label": "Floor",
+          "default": "#0b5c3b"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero slideshow",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

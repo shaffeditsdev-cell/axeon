@@ -1,0 +1,118 @@
+{%- comment -%} Three products of equal weight on a 3D carousel. Works as a still picture with buttons when 3D is not available. {%- endcomment -%}
+{%- assign one = section.blocks[0].settings -%}
+{%- assign two = section.blocks[1].settings -%}
+{%- assign three = section.blocks[2].settings -%}
+<section class="hero h3 h3t" data-h3 data-at="0" data-src="{{ 'hero-trio.js' | asset_url }}" style="--a:{{ one.light }};--b:{{ one.dark }};--c1:{{ one.light }};--c2:{{ two.light }};--c3:{{ three.light }}" aria-label="{{ section.settings.title | escape }}">
+  <h1>{{ section.settings.title }}</h1>
+  <div class="h3-bands" aria-hidden="true"></div>
+  <span class="h3-row" aria-hidden="true"></span>
+  <picture><source media="(min-width:821px)" srcset="{{ 'hero3-lineup-wide.webp' | asset_url }}"><img class="h3-still" src="{{ 'hero3-lineup.webp' | asset_url }}" alt="" width="1170" height="1000" fetchpriority="high"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="h3-stage" tabindex="0" role="img" aria-label="{{ 'hero3.stage' | t }}"></div>
+  <div class="wrap">
+    <div class="h3-tx">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign x = block.settings
+          assign p = x.product
+          assign first = p.selected_or_first_available_variant
+          for v in p.variants
+            if v.available and v.title == x.size
+              assign first = v
+            endif
+          endfor
+        -%}
+        <article class="h3-panel{% if forloop.first %} on{% endif %}" data-panel3{% unless forloop.first %} inert{% endunless %} {{ block.shopify_attributes }}>
+          <h2 class="ht">{{ x.heading }}</h2>
+          <p class="h3-says">{{ x.text }}</p>
+          <div class="h3-buy">
+            {%- if p != blank -%}
+              <div class="szs" role="group" aria-label="{{ 'product.size' | t }}">{% for v in p.variants %}<button type="button" class="chip" data-h3-size="{{ v.id }}" data-price="{% render 'money', amount: v.price %}" data-label="{{ v.title | escape }}" aria-pressed="{% if v.id == first.id %}true{% else %}false{% endif %}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}</button>{% endfor %}</div>
+              <div class="h3-go"><button type="button" class="btn w" data-add="{{ first.id }}"{% unless first.available %} disabled{% endunless %}><span>{{ 'product.add' | t }}</span><span class="pr">{% render 'money', amount: first.price %}</span></button><a class="lnk" href="{{ p.url }}">{{ 'product.details' | t }}</a></div>
+            {%- else -%}
+              <div class="h3-go"><button type="button" class="btn w" disabled><span>{{ 'hero3.soon' | t }}</span></button></div>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="h3-tabs" role="group" aria-label="{{ 'hero3.choose' | t }}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign x = block.settings
+        case x.pack
+          when 'siang'
+            assign front = 'hero3-siang-front.webp' | asset_url
+            assign side = 'hero3-siang-side.webp' | asset_url
+            assign top = 'hero3-siang-top.webp' | asset_url
+            assign lab = 'hero3-siang-label.webp' | asset_url
+            assign thumb = 'hero3-siang.webp' | asset_url
+          when 'siddha'
+            assign front = 'hero3-sid-front.webp' | asset_url
+            assign side = 'hero3-sid-side.webp' | asset_url
+            assign top = 'hero3-sid-top.webp' | asset_url
+            assign lab = 'hero3-sid-label.webp' | asset_url
+            assign thumb = 'hero3-siddha.webp' | asset_url
+          else
+            assign front = 'hero3d-box.webp' | asset_url
+            assign side = ''
+            assign top = ''
+            assign lab = 'hero3d-label.webp' | asset_url
+            assign thumb = 'hero3-axe.webp' | asset_url
+        endcase
+      -%}
+      <button type="button" data-go="{{ x.pack }}" data-word="{{ x.word | escape }}" data-light="{{ x.light }}" data-dark="{{ x.dark }}" data-ink="{{ x.ink }}" data-tex='{"front":"{{ front }}"{% if side != '' %},"side":"{{ side }}","top":"{{ top }}"{% endif %},"label":"{{ lab }}"}' aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" style="--t:{{ x.light }};--td:{{ x.dark }};--ti:{{ x.tab_ink }}"><img src="{{ thumb }}" alt="" width="440" height="440" fetchpriority="low"><span>{{ x.word }}</span></button>
+    {%- endfor -%}
+  </div>
+  <p class="h3-hint" aria-hidden="true"><svg viewBox="0 0 34 16"><path d="M1 8h32M7 2 1 8l6 6M27 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{{ 'hero3.hint' | t }}</p>
+  <button type="button" class="ico h3-pause" data-h3-pause aria-label="{{ 'hero3.pause' | t }}" data-off="{{ 'hero3.pause' | t }}" data-on="{{ 'hero3.play' | t }}"><span data-i="pause">{% render 'icon', name: 'pause' %}</span><span data-i="play" hidden>{% render 'icon', name: 'play' %}</span></button>
+</section>
+<script src="{{ 'hero-trio.js' | asset_url }}" async fetchpriority="low"></script>
+
+{% schema %}
+{
+  "name": "Three-product 3D hero",
+  "settings": [
+    { "type": "paragraph", "content": "Three packs share the stage equally. Drag the blocks to change which one leads." },
+    { "type": "text", "id": "title", "label": "Page title for search engines", "default": "Axe Oil, Siang Pure and Siddhalepa" }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "pack",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "select", "id": "pack", "label": "3D pack", "default": "axe",
+          "options": [
+            { "value": "axe", "label": "Axe Brand Universal Oil" },
+            { "value": "siang", "label": "Siang Pure Oil" },
+            { "value": "siddha", "label": "Siddhalepa Balm" }
+          ]
+        },
+        { "type": "product", "id": "product", "label": "Product", "info": "Sizes and prices come from here. Without a product the button says Coming soon." },
+        { "type": "text", "id": "size", "label": "Size selected first", "info": "Exactly as the size is named, for example 28 ml." },
+        { "type": "text", "id": "word", "label": "Name", "info": "Shown on the button and in big letters behind the pack.", "default": "Axe Oil" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "A handy medicine for the home" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "header", "content": "Colours" },
+        { "type": "color", "id": "light", "label": "Light", "default": "#17a45f" },
+        { "type": "color", "id": "dark", "label": "Dark", "default": "#04301f" },
+        { "type": "color", "id": "ink", "label": "Big letters", "default": "#f2fff6" },
+        { "type": "color", "id": "tab_ink", "label": "Name on the button", "default": "#ffffff" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three-product 3D hero",
+      "blocks": [
+        { "type": "pack", "settings": { "pack": "axe", "word": "Axe Oil" } },
+        { "type": "pack", "settings": { "pack": "siang", "word": "Siang Pure", "light": "#d81f22", "dark": "#5a0610", "ink": "#fff3d6" } },
+        { "type": "pack", "settings": { "pack": "siddha", "word": "Siddhalepa", "light": "#ffc81f", "dark": "#7a3d00", "ink": "#c4160f", "tab_ink": "#3a1d00" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

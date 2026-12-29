@@ -1,0 +1,197 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "perk_1": {
+          "type": "perk",
+          "settings": {
+            "icon": "truck",
+            "text": "Ships the same or next working day"
+          }
+        },
+        "perk_2": {
+          "type": "perk",
+          "settings": {
+            "icon": "seal",
+            "text": "Sourced from certified vendors",
+            "axe_text": "Genuine Axe Brand, imported from Singapore"
+          }
+        },
+        "perk_3": {
+          "type": "perk",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure payment powered by PhonePe"
+          }
+        }
+      },
+      "block_order": [
+        "perk_1",
+        "perk_2",
+        "perk_3"
+      ]
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {},
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "author": "Avita Dsouza",
+            "product": "axe-oil",
+            "text": "I have been placing orders for axe oil since years now.. its the best original quality and soothes the mind and helps with headache cold and migraines and also for stress... thankyou",
+            "stars": 5,
+            "date": "May 2026"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "author": "Babu",
+            "product": "axe-brand-red-flower-oil",
+            "text": "We are using axe oil from past 10 years, but this product is excellent for knee pain. It’s worked as expected",
+            "stars": 5,
+            "date": "Oct 2024"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "author": "Praveen Poddar",
+            "product": "ammeltz-yoko-yoko",
+            "text": "Soreness and pain can ruin the day but yoko yoko makes sure to let that not happen.",
+            "stars": 5,
+            "date": "Oct 2024"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "author": "Anandan Devadoss",
+            "product": "pearl-biomaculate-soap-skin-lightening-fade-dark-spots",
+            "text": "The fragnance is amazing and long lasting",
+            "stars": 5,
+            "date": "Mar 2026"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "author": "Ganeshbabu K",
+            "product": "axe-oil",
+            "text": "Very good product and original. Good responsible persons.",
+            "stars": 5,
+            "date": "Dec 2026"
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "author": "Susanth P",
+            "product": "gold-medal-oil",
+            "text": "This product that I am using for many years . Its really a pain killer",
+            "stars": 5,
+            "date": "Dec 2024"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "author": "Fathima Rahman",
+            "product": "siddhalepa-balm-pain-relief",
+            "text": "It was delivered on time n the product is as expected.",
+            "stars": 5,
+            "date": "Dec 2024"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "author": "krishnapandian R",
+            "product": "axe-brand-red-flower-oil",
+            "text": "It works on calf muscles blade muscles pain",
+            "stars": 5,
+            "date": "Aug 2024"
+          }
+        },
+        "review_9": {
+          "type": "review",
+          "settings": {
+            "author": "A SHERIFF",
+            "product": "siddhalepa-balm-pain-relief",
+            "text": "Good effective balm and prompt order and delivery",
+            "stars": 5,
+            "date": "Sep 2026"
+          }
+        },
+        "review_10": {
+          "type": "review",
+          "settings": {
+            "author": "Shiva Ishan Pandey",
+            "product": "axe-oil",
+            "text": "Overall good efficiency at its purpose",
+            "stars": 4,
+            "date": "Sep 2026"
+          }
+        },
+        "review_11": {
+          "type": "review",
+          "settings": {
+            "author": "Divya M",
+            "product": "pearl-biomaculate-soap-skin-lightening-fade-dark-spots",
+            "text": "Fast delivery, and good product",
+            "stars": 5,
+            "date": "Jun 2026"
+          }
+        },
+        "review_12": {
+          "type": "review",
+          "settings": {
+            "author": "Chellapan Govindan",
+            "product": "gold-medal-oil",
+            "text": "Very good product for pain",
+            "stars": 5,
+            "date": "Jul 2025"
+          }
+        },
+        "review_13": {
+          "type": "review",
+          "settings": {
+            "author": "Ruksana Begum",
+            "product": "poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler",
+            "text": "Very good product",
+            "stars": 5,
+            "date": "Aug 2026"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "review_9",
+        "review_10",
+        "review_11",
+        "review_12",
+        "review_13"
+      ]
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "related"
+  ]
+}

@@ -1,0 +1,18 @@
+<aside class="dr" id="cart" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" data-count="{{ cart.item_count }}">
+  <header><h2>{{ 'cart.title' | t }}</h2><button type="button" class="ico" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'x' %}</button></header>
+  <div class="bd">{% if cart.item_count > 0 %}{% render 'cart-ship' %}{% render 'cart-lines' %}{% else %}{% render 'cart-empty' %}{% endif %}</div>
+  {%- if cart.item_count > 0 -%}
+  <footer>
+    <p class="sum"><span>{{ 'cart.subtotal' | t }}</span><b>{% render 'money', amount: cart.total_price %}</b></p>
+    <form action="{{ routes.cart_url }}" method="post"><button class="btn" name="checkout" id="go-checkout">{{ 'cart.checkout' | t }}</button></form>
+    <a class="btn o" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+  </footer>
+  {%- endif -%}
+</aside>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "head": {
+      "type": "page-heading",
+      "settings": {
+        "heading": "Become a partner",
+        "text": "Retail, distribution and wholesale enquiries. Tell us where you sell and which products you’re interested in."
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "preselect": 2
+      }
+    }
+  },
+  "order": [
+    "head",
+    "form"
+  ]
+}

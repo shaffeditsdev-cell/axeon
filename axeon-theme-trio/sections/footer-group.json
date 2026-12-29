@@ -1,0 +1,49 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "logo_asset": "logow",
+        "text": "Established in 2007. The officially authorised importer and distributor of Axe Brand medicated oil products in India, imported directly from LKF Medical, Singapore."
+      },
+      "blocks": {
+        "links_1": {
+          "type": "links",
+          "settings": {
+            "heading": "Shop",
+            "lines": "All products | /collections/all\nMedicated oils | /collections/medicated-oils\nBalms & inhalers | /collections/balms-inhalers\nBeauty & skincare | /collections/beauty-skincare\nOffers | /collections/offers"
+          }
+        },
+        "links_2": {
+          "type": "links",
+          "settings": {
+            "heading": "Company",
+            "lines": "About us | /pages/about-us\nOur team | /pages/our-team\nGallery | /pages/gallery\nJournal | /blogs/health-wellness\nBecome a partner | /pages/partner"
+          }
+        },
+        "links_3": {
+          "type": "links",
+          "settings": {
+            "heading": "Help",
+            "lines": "FAQ | /pages/faq\nContact us | /pages/contact-us\nRewards | /pages/rewards\nRefunds & cancellation | /pages/refunds-cancellations\nPrivacy policy | /pages/privacy-policy\nTerms & conditions | /pages/terms-conditions"
+          }
+        }
+      },
+      "block_order": [
+        "links_1",
+        "links_2",
+        "links_3"
+      ]
+    }
+  },
+  "order": [
+    "newsletter",
+    "footer"
+  ]
+}

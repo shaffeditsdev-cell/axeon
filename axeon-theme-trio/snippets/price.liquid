@@ -1,0 +1,11 @@
+{% doc %}
+  Price of one variant, with the regular price struck through when it is on offer.
+  @param {object} variant - Variant
+  @param {boolean} [saving] - Also show the saving
+  @example
+  {% render 'price', variant: variant %}
+{% enddoc %}
+<span class="pr">{% render 'money', amount: variant.price %}
+{%- if variant.compare_at_price > variant.price %} <s><span class="skip">{{ 'product.regular_price' | t }} </span>{% render 'money', amount: variant.compare_at_price %}</s>
+{%- if saving -%}{%- capture n %}{% render 'percent', variant: variant %}{% endcapture %} <span class="sv">{{ 'product.save' | t: percent: n }}</span>{%- endif -%}
+{%- endif -%}</span>

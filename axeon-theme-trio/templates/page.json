@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "links": "Refunds & cancellations | /pages/refunds-cancellations\nPrivacy policy | /pages/privacy-policy\nTerms & conditions | /pages/terms-conditions"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,17 @@
+{% doc %}
+  Cart lines, shared by the drawer and the cart page.
+  @example
+  {% render 'cart-lines' %}
+{% enddoc %}
+{%- for item in cart.items -%}
+<div class="li">
+  <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% render 'product-thumb', product: item.product %}</a>
+  <div>
+    <h3><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+    {%- unless item.product.has_only_default_variant -%}<p>{{ item.variant.title }}</p>{%- endunless -%}
+    {%- for prop in item.properties -%}{%- assign k = prop.first | slice: 0 -%}{%- if prop.last != blank and k != '_' -%}<p>{{ prop.first }}: {{ prop.last }}</p>{%- endif -%}{%- endfor -%}
+    <div class="qty"><button type="button" data-line="{{ item.key }}" data-to="{{ item.quantity | minus: 1 }}" aria-label="{{ 'product.fewer' | t }}">{% render 'icon', name: 'minus' %}</button><output>{{ item.quantity }}</output><button type="button" data-line="{{ item.key }}" data-to="{{ item.quantity | plus: 1 }}" aria-label="{{ 'product.more' | t }}">{% render 'icon', name: 'plus' %}</button></div>
+  </div>
+  <div class="e">{% render 'money', amount: item.final_line_price %}<button type="button" class="rm" data-line="{{ item.key }}" data-to="0">{{ 'cart.remove' | t }}</button></div>
+</div>
+{%- endfor -%}

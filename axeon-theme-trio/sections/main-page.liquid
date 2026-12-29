@@ -1,0 +1,25 @@
+{%- liquid
+  assign rows = section.settings.links | newline_to_br | split: '<br />'
+  assign side = false
+  if section.settings.links contains page.url
+    assign side = true
+  endif
+-%}
+{%- render 'page-head', title: page.title -%}
+<div class="wrap{% if side %} two pol{% endif %}" style="padding-bottom:clamp(64px,8vw,128px)">
+{%- if side -%}<nav aria-label="{{ 'general.policies' | t }}">{% for row in rows %}{% assign bits = row | split: '|' %}{% if bits.size > 1 %}{% assign to = bits[1] | strip %}<a href="{{ to }}"{% if to == page.url %} aria-current="page"{% endif %}>{{ bits[0] | strip }}</a>{% endif %}{% endfor %}</nav>{%- endif -%}
+<div class="prose">{{ page.content }}</div></div>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "links",
+      "label": "Side links for policy pages",
+      "info": "One per line: Label | /pages/handle. Shown only on the pages listed."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,104 @@
+<section class="sec wrap why"><div class="proof" data-tilt="3">{% render 'picture', image: section.settings.letter, asset: section.settings.letter_asset, class: 'let', alt: section.settings.letter_alt %}{% render 'picture', image: section.settings.image, asset: section.settings.image_asset, class: 'pk', par: '70', alt: '' %}</div>
+<div><h2>{{ section.settings.heading }}</h2><ul class="facts">{% for block in section.blocks %}<li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon, class: 'draw' %}<h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></li>{% endfor %}</ul></div></section>
+
+{% schema %}
+{
+  "name": "Why choose us",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why choose Axeon"
+    },
+    {
+      "type": "image_picker",
+      "id": "letter",
+      "label": "Letter or certificate"
+    },
+    {
+      "type": "text",
+      "id": "letter_asset",
+      "label": "Built-in image name",
+      "info": "Used when no image is picked."
+    },
+    {
+      "type": "text",
+      "id": "letter_alt",
+      "label": "Description of the letter"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product in front"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Built-in image name",
+      "info": "Used when no image is picked."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Reason",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "seal",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "seal",
+              "label": "Seal"
+            },
+            {
+              "value": "lock",
+              "label": "Padlock"
+            },
+            {
+              "value": "chat",
+              "label": "Speech bubble"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "bag",
+              "label": "Bag"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Reason"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why choose us",
+      "blocks": [
+        {
+          "type": "reason"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

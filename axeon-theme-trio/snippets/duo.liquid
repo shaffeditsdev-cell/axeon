@@ -1,0 +1,14 @@
+{% doc %}
+  Box and bottle as two layers, so they can move apart.
+  @param {object} [box] - Picked box image
+  @param {object} [bottle] - Picked bottle image
+  @param {string} [box_asset] - Built-in box image
+  @param {string} [bottle_asset] - Built-in bottle image
+  @param {boolean} [low] - Below the fold: load after the first screen's pictures
+  @example
+  {% render 'duo', box_asset: 'axe-box', bottle_asset: 'axe-bottle' %}
+{% enddoc %}
+<span class="duo">
+  {%- render 'picture', image: box, asset: box_asset, class: 'd-box', alt: '', eager: true, low: low -%}
+  {%- render 'picture', image: bottle, asset: bottle_asset, class: 'd-btl', alt: '', eager: true, low: low -%}
+</span>

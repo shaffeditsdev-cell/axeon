@@ -1,0 +1,32 @@
+{%- liquid
+  assign found = predictive_search.resources.products
+-%}
+<div class="res">
+  {%- if predictive_search.performed -%}
+    {%- for product in found -%}
+      <a href="{{ product.url }}" style="--i:{{ forloop.index0 }}">{% render 'product-thumb', product: product %}<span><h3>{{ product.title }}</h3><p>{% render 'product-field', product: product, key: 'subtitle' %}</p>{% render 'price-from', product: product %}</span></a>
+    {%- else -%}
+      <p>{{ 'search.nothing' | t: terms: predictive_search.terms }}</p>
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign list = section.settings.collection -%}
+    {%- if list == blank -%}{%- assign list = collections['best-sellers'] -%}{%- endif -%}
+    {%- if list == blank or list.products_count == 0 -%}{%- assign list = collections.all -%}{%- endif -%}
+    {%- for product in list.products limit: 4 -%}
+      <a href="{{ product.url }}" style="--i:{{ forloop.index0 }}">{% render 'product-thumb', product: product %}<span><h3>{{ product.title }}</h3><p>{% render 'product-field', product: product, key: 'subtitle' %}</p>{% render 'price-from', product: product %}</span></a>
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search suggestions",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Shown before typing"
+    }
+  ]
+}
+{% endschema %}

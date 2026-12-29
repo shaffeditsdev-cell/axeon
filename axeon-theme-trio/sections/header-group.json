@@ -1,0 +1,279 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {},
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "Free priority shipping on prepaid orders above ₹499"
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "The authorised official Axe Brand partner in India"
+          }
+        },
+        "message_3": {
+          "type": "message",
+          "settings": {
+            "text": "Earn 5 loyalty points for every ₹1 you spend"
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2",
+        "message_3"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_asset": "logo2",
+        "logo_light_asset": "logow"
+      },
+      "blocks": {
+        "shop_link_1": {
+          "type": "shop_link",
+          "settings": {
+            "title": "Medicated oils",
+            "link": "/collections/medicated-oils",
+            "image_asset": "c-gold1",
+            "tint": "#f3e2ae"
+          }
+        },
+        "shop_link_2": {
+          "type": "shop_link",
+          "settings": {
+            "title": "Balms & inhalers",
+            "link": "/collections/balms-inhalers",
+            "image_asset": "c-sid1",
+            "tint": "#fbe7a1"
+          }
+        },
+        "shop_link_3": {
+          "type": "shop_link",
+          "settings": {
+            "title": "Beauty & skincare",
+            "link": "/collections/beauty-skincare",
+            "image_asset": "c-pearl2",
+            "tint": "#dbe6cd"
+          }
+        },
+        "shop_link_4": {
+          "type": "shop_link",
+          "settings": {
+            "title": "Axe Brand",
+            "link": "/collections/axe-brand",
+            "image_asset": "c-axe1",
+            "tint": "#d5ecdd"
+          }
+        },
+        "shop_link_5": {
+          "type": "shop_link",
+          "settings": {
+            "title": "Offers",
+            "link": "/collections/offers",
+            "image_asset": "c-poy2",
+            "tint": "#cfeadb"
+          }
+        },
+        "shop_link_6": {
+          "type": "shop_link",
+          "settings": {
+            "title": "Shop all",
+            "link": "/collections/all",
+            "image_asset": "c-red1",
+            "tint": "#f7d9cd"
+          }
+        },
+        "company_link_7": {
+          "type": "company_link",
+          "settings": {
+            "title": "Our story",
+            "text": "Established in Chennai in 2007",
+            "link": "/pages/about-us"
+          }
+        },
+        "company_link_8": {
+          "type": "company_link",
+          "settings": {
+            "title": "Our team",
+            "text": "Twelve people across the regions",
+            "link": "/pages/our-team"
+          }
+        },
+        "company_link_9": {
+          "type": "company_link",
+          "settings": {
+            "title": "Gallery",
+            "text": "Promotions, expos and campaigns",
+            "link": "/pages/gallery"
+          }
+        },
+        "company_link_10": {
+          "type": "company_link",
+          "settings": {
+            "title": "Become a partner",
+            "text": "Retail, distribution and wholesale",
+            "link": "/pages/partner"
+          }
+        },
+        "company_link_11": {
+          "type": "company_link",
+          "settings": {
+            "title": "Contact us",
+            "text": "Call, write or visit",
+            "link": "/pages/contact-us"
+          }
+        },
+        "top_link_12": {
+          "type": "top_link",
+          "settings": {
+            "title": "Journal",
+            "link": "/blogs/health-wellness"
+          }
+        },
+        "top_link_13": {
+          "type": "top_link",
+          "settings": {
+            "title": "Rewards",
+            "link": "/pages/rewards"
+          }
+        },
+        "drawer_link_14": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Shop all",
+            "link": "/collections/all",
+            "small": false
+          }
+        },
+        "drawer_link_15": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Medicated oils",
+            "link": "/collections/medicated-oils",
+            "small": false
+          }
+        },
+        "drawer_link_16": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Balms & inhalers",
+            "link": "/collections/balms-inhalers",
+            "small": false
+          }
+        },
+        "drawer_link_17": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Beauty & skincare",
+            "link": "/collections/beauty-skincare",
+            "small": false
+          }
+        },
+        "drawer_link_18": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Offers",
+            "link": "/collections/offers",
+            "small": false
+          }
+        },
+        "drawer_link_19": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Our story",
+            "link": "/pages/about-us",
+            "small": false
+          }
+        },
+        "drawer_link_20": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Journal",
+            "link": "/blogs/health-wellness",
+            "small": false
+          }
+        },
+        "drawer_link_21": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Account",
+            "link": "/account",
+            "small": true
+          }
+        },
+        "drawer_link_22": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Rewards",
+            "link": "/pages/rewards",
+            "small": true
+          }
+        },
+        "drawer_link_23": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "FAQ",
+            "link": "/pages/faq",
+            "small": true
+          }
+        },
+        "drawer_link_24": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Contact",
+            "link": "/pages/contact-us",
+            "small": true
+          }
+        },
+        "drawer_link_25": {
+          "type": "drawer_link",
+          "settings": {
+            "title": "Become a partner",
+            "link": "/pages/partner",
+            "small": true
+          }
+        }
+      },
+      "block_order": [
+        "shop_link_1",
+        "shop_link_2",
+        "shop_link_3",
+        "shop_link_4",
+        "shop_link_5",
+        "shop_link_6",
+        "company_link_7",
+        "company_link_8",
+        "company_link_9",
+        "company_link_10",
+        "company_link_11",
+        "top_link_12",
+        "top_link_13",
+        "drawer_link_14",
+        "drawer_link_15",
+        "drawer_link_16",
+        "drawer_link_17",
+        "drawer_link_18",
+        "drawer_link_19",
+        "drawer_link_20",
+        "drawer_link_21",
+        "drawer_link_22",
+        "drawer_link_23",
+        "drawer_link_24",
+        "drawer_link_25"
+      ]
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

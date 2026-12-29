@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "head": {
+      "type": "page-heading",
+      "settings": {
+        "heading": "Rewards for every order",
+        "text": "Shop, earn points, and turn them into money off. Points are credited once your order is confirmed."
+      }
+    },
+    "rewards": {
+      "type": "rewards",
+      "settings": {}
+    }
+  },
+  "order": [
+    "head",
+    "rewards"
+  ]
+}

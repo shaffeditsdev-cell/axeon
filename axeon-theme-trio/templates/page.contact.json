@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "head": {
+      "type": "page-heading",
+      "settings": {
+        "heading": "Contact us",
+        "text": "Whether you have an inquiry, a collaboration idea, or just want to say hello, we’re here to listen."
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "preselect": 1
+      }
+    }
+  },
+  "order": [
+    "head",
+    "form"
+  ]
+}

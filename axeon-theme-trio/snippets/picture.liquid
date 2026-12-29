@@ -1,0 +1,36 @@
+{% doc %}
+  A picked image, or an image that ships with the theme when none is picked.
+  @param {object} [image] - Image from an image_picker setting
+  @param {string} [asset] - Name of a built-in image, without .webp
+  @param {string} [alt] - Alt text
+  @param {string} [class] - CSS class
+  @param {string} [style] - Inline style
+  @param {string} [par] - Scroll parallax distance
+  @param {boolean} [eager] - Load straight away
+  @param {boolean} [low] - Load straight away but at low priority
+  @param {boolean} [small] - Use the small version
+  @example
+  {% render 'picture', image: section.settings.image, asset: 'letter', alt: '' %}
+{% enddoc %}
+{%- liquid
+  assign w = 1100
+  assign h = 1100
+  if image
+    assign w = image.width
+    assign h = image.height
+    if small
+      assign src = image | image_url: width: 640
+    else
+      assign src = image | image_url: width: 1600
+    endif
+  elsif asset != blank
+    assign file = asset | append: '.webp'
+    if small
+      assign file = file | prepend: 's-'
+    endif
+    assign src = file | asset_url
+  endif
+-%}
+{%- if src -%}
+  <img src="{{ src }}" alt="{{ alt | escape }}"{% if class %} class="{{ class }}"{% endif %}{% if style %} style="{{ style }}"{% endif %}{% if par %} data-par="{{ par }}"{% endif %} width="{{ w }}" height="{{ h }}"{% unless eager %} loading="lazy"{% endunless %}{% if low %} fetchpriority="low"{% endif %}>
+{%- endif -%}

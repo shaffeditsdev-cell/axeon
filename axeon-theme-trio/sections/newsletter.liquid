@@ -1,0 +1,41 @@
+<section class="news">
+  {%- render 'rings', size: 'min(150vw,1500px)' -%}
+  <div class="wrap">
+    <h2>{{ section.settings.heading }}</h2>
+    <div>
+      {%- form 'customer', id: 'newsletter', class: 'nform' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input type="email" name="contact[email]" id="nl" required placeholder="{{ 'newsletter.email' | t }}" aria-label="{{ 'newsletter.email' | t }}" autocomplete="email">
+        <button class="btn" data-magnet>{{ 'newsletter.subscribe' | t }}</button>
+        {%- if form.posted_successfully? -%}<span hidden data-toast>{{ 'newsletter.thanks' | t }}</span>{%- endif -%}
+        {%- if form.errors -%}<span hidden data-toast>{{ 'newsletter.error' | t }}</span>{%- endif -%}
+      {%- endform -%}
+      <small>{{ section.settings.note }}</small>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New arrivals and offers, by email."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print",
+      "default": "Only store news. Unsubscribe at any time."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+{%- if section.blocks.size > 0 -%}
+<div class="ann">{% for block in section.blocks %}<p class="{% if forloop.first %}on{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>{% endfor %}</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free priority shipping on prepaid orders above ₹499"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        {
+          "type": "message"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

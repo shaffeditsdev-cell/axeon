@@ -1,0 +1,132 @@
+{
+  "sections": {
+    "head": {
+      "type": "page-heading",
+      "settings": {
+        "heading": "Our team"
+      }
+    },
+    "team": {
+      "type": "team",
+      "settings": {
+        "text": "The people who carry Axeon to stores and homes across the country."
+      },
+      "blocks": {
+        "person_1": {
+          "type": "person",
+          "settings": {
+            "name": "S. Dinesh",
+            "role": "Regional Sales Manager",
+            "image_asset": "t1"
+          }
+        },
+        "person_2": {
+          "type": "person",
+          "settings": {
+            "name": "N. Ashok Kumar",
+            "role": "Area Sales Manager",
+            "image_asset": "t2"
+          }
+        },
+        "person_3": {
+          "type": "person",
+          "settings": {
+            "name": "Munindran",
+            "role": "Area Sales Manager",
+            "image_asset": "t3"
+          }
+        },
+        "person_4": {
+          "type": "person",
+          "settings": {
+            "name": "Ravindran",
+            "role": "Area Sales Manager",
+            "image_asset": "t4"
+          }
+        },
+        "person_5": {
+          "type": "person",
+          "settings": {
+            "name": "Bylla Moses",
+            "role": "Area Sales Manager",
+            "image_asset": "t5"
+          }
+        },
+        "person_6": {
+          "type": "person",
+          "settings": {
+            "name": "Gopalakrishnan",
+            "role": "Area Sales Manager",
+            "image_asset": "t6"
+          }
+        },
+        "person_7": {
+          "type": "person",
+          "settings": {
+            "name": "Laxman",
+            "role": "Area Sales Executive",
+            "image_asset": "t7"
+          }
+        },
+        "person_8": {
+          "type": "person",
+          "settings": {
+            "name": "Vijay Kumar",
+            "role": "Territory Sales In-Charge",
+            "image_asset": "t8"
+          }
+        },
+        "person_9": {
+          "type": "person",
+          "settings": {
+            "name": "Raja",
+            "role": "Territory Sales In-Charge",
+            "image_asset": "t9"
+          }
+        },
+        "person_10": {
+          "type": "person",
+          "settings": {
+            "name": "Purshothaman",
+            "role": "Territory Sales In-Charge",
+            "image_asset": "t10"
+          }
+        },
+        "person_11": {
+          "type": "person",
+          "settings": {
+            "name": "Chandra",
+            "role": "Territory Sales In-Charge",
+            "image_asset": "t11"
+          }
+        },
+        "person_12": {
+          "type": "person",
+          "settings": {
+            "name": "Shajakhan",
+            "role": "Territory Sales In-Charge",
+            "image_asset": "t12"
+          }
+        }
+      },
+      "block_order": [
+        "person_1",
+        "person_2",
+        "person_3",
+        "person_4",
+        "person_5",
+        "person_6",
+        "person_7",
+        "person_8",
+        "person_9",
+        "person_10",
+        "person_11",
+        "person_12"
+      ]
+    }
+  },
+  "order": [
+    "head",
+    "team"
+  ]
+}

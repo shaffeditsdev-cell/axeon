@@ -1,0 +1,11 @@
+{% doc %}
+  "From" price for products with several sizes.
+  @param {object} product - Product
+  @example
+  {% render 'price-from', product: product %}
+{% enddoc %}
+{%- if product.variants.size > 1 -%}
+  <span class="pr">{%- capture m %}{% render 'money', amount: product.price_min %}{% endcapture -%}{{ 'product.from' | t: price: m }}</span>
+{%- else -%}
+  {%- render 'price', variant: product.variants.first -%}
+{%- endif -%}

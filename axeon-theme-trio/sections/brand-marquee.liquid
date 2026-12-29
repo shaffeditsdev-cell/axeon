@@ -1,0 +1,36 @@
+{%- if section.blocks.size > 0 -%}
+<section class="mq" aria-label="{{ 'home.brands' | t }}"><div class="mq-t">
+  {%- for k in (1..3) -%}<ul {% unless forloop.first %}aria-hidden="true"{% endunless %}>{% for block in section.blocks %}<li>{{ block.settings.name }}</li>{% endfor %}</ul>{%- endfor -%}
+</div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Brand strip",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Axe Brand"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand strip",
+      "blocks": [
+        {
+          "type": "brand"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

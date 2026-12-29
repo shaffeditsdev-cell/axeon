@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "head": {
+      "type": "page-heading",
+      "settings": {
+        "heading": "Questions, answered"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "link": "/pages/contact-us"
+      },
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "title": "Shipping"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship overseas?",
+            "answer": "Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals."
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take to get my order?",
+            "answer": "It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email."
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "What shipping carriers do you use?",
+            "answer": "We use all major carriers, and local courier partners. You’ll be asked to select a delivery method during checkout."
+          }
+        },
+        "group_5": {
+          "type": "group",
+          "settings": {
+            "title": "Product"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my product?",
+            "answer": "We always aim to make sure our customers love our products, but if you do need to return an order, we’re happy to help. Just email us directly and we’ll take you through the process."
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I get my product personalized?",
+            "answer": "It depends on the creator and the product. All options are outlined on the product page, so look out for customization options there."
+          }
+        },
+        "group_8": {
+          "type": "group",
+          "settings": {
+            "title": "Loyalty program"
+          }
+        },
+        "question_9": {
+          "type": "question",
+          "settings": {
+            "question": "How can I earn loyalty points?",
+            "answer": "You can earn loyalty points through purchases made on our platform. For every ₹1 you spend, you will earn 5 points. This is equivalent to a 5% cashback on your purchases."
+          }
+        },
+        "question_10": {
+          "type": "question",
+          "settings": {
+            "question": "What is the value of my loyalty points?",
+            "answer": "You can redeem 100 points for ₹1 off on any order. There is no minimum purchase amount required to redeem your points."
+          }
+        },
+        "question_11": {
+          "type": "question",
+          "settings": {
+            "question": "How does the referral program work?",
+            "answer": "When you refer a friend, you will receive ₹100 off your next order after they make their first purchase. Your friend receives ₹100 off their first order through your link. A minimum purchase of ₹1,000 is required for each."
+          }
+        },
+        "question_12": {
+          "type": "question",
+          "settings": {
+            "question": "What is the process for referring a friend?",
+            "answer": "Share your unique referral URL. When your friend opens it, they enter their email address to receive their reward. Once they complete a purchase, you receive your ₹100 reward. Your friend is not required to create an account or use their reward for you to receive your bonus."
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "group_5",
+        "question_6",
+        "question_7",
+        "group_8",
+        "question_9",
+        "question_10",
+        "question_11",
+        "question_12"
+      ]
+    }
+  },
+  "order": [
+    "head",
+    "faq"
+  ]
+}

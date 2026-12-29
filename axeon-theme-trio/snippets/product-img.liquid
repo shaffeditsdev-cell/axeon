@@ -1,0 +1,27 @@
+{% doc %}
+  Main picture of a product: cut-out metafield, built-in cut-out, or the featured image.
+  @param {object} product - Product
+  @param {string} [class] - CSS class
+  @param {string} [alt] - Alt text
+  @param {string} [style] - Inline style
+  @param {string} [par] - Scroll parallax distance
+  @param {boolean} [small] - Small version
+  @param {boolean} [eager] - Load straight away
+  @example
+  {% render 'product-img', product: product %}
+{% enddoc %}
+{%- liquid
+  capture look
+    render 'product-look', product: product
+  endcapture
+  assign look = look | strip | split: '|'
+  assign asset = look[0] | strip
+  assign image = product.metafields.custom.cutout.value
+  if image == blank and asset == blank
+    assign image = product.featured_image
+  endif
+  if image == blank
+    assign image = nil
+  endif
+  render 'picture', image: image, asset: asset, class: class, alt: alt, style: style, par: par, small: small, eager: eager
+-%}

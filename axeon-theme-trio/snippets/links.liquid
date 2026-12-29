@@ -1,0 +1,16 @@
+{% doc %}
+  List items from a Shopify menu, or from "Label | /url" lines when no menu is picked.
+  @param {object} [menu] - Menu
+  @param {string} [lines] - One "Label | /url" per line
+  @example
+  {% render 'links', menu: block.settings.menu, lines: block.settings.lines %}
+{% enddoc %}
+{%- if menu != blank and menu.links.size > 0 -%}
+  {%- for link in menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+{%- else -%}
+  {%- assign rows = lines | newline_to_br | split: '<br />' -%}
+  {%- for row in rows -%}
+    {%- assign bits = row | split: '|' -%}
+    {%- if bits.size > 1 -%}<li><a href="{{ bits[1] | strip }}">{{ bits[0] | strip }}</a></li>{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

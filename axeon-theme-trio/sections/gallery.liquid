@@ -1,0 +1,43 @@
+<div class="wrap gl" style="padding-bottom:clamp(64px,8vw,128px)">{% for block in section.blocks %}<button type="button" data-photo aria-label="{{ 'general.open_photo' | t: name: block.settings.caption | escape }}" {{ block.shopify_attributes }}>{% render 'picture', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.caption %}<span>{{ block.settings.caption }}</span></button>{% endfor %}</div>
+
+{% schema %}
+{
+  "name": "Photo gallery",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Built-in image name",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Event"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Photo gallery",
+      "blocks": [
+        {
+          "type": "photo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "chips": "All | /collections/all\nMedicated oils | /collections/medicated-oils\nBalms & inhalers | /collections/balms-inhalers\nBeauty & skincare | /collections/beauty-skincare\nAxe Brand | /collections/axe-brand\nOffers | /collections/offers"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,11 @@
+{% doc %}
+  Address, phone and email from the theme settings.
+  @example
+  {% render 'contact-info' %}
+{% enddoc %}
+<div class="info">
+  <div><b>{{ 'contact.office' | t }}</b>{{ settings.address }}</div>
+  <div><b>{{ 'contact.phone' | t }}</b><a href="tel:{{ settings.phone | remove: ' ' }}">{{ settings.phone }}</a></div>
+  <div><b>{{ 'contact.email' | t }}</b><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></div>
+  {%- if settings.map_url != blank -%}<a class="lnk" style="justify-self:start" href="{{ settings.map_url }}" target="_blank" rel="noopener">{{ 'contact.maps' | t }}</a>{%- endif -%}
+</div>

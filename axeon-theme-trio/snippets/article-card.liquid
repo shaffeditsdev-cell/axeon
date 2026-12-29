@@ -1,0 +1,30 @@
+{% doc %}
+  Journal card.
+  @param {object} article - Article
+  @example
+  {% render 'article-card', article: article %}
+{% enddoc %}
+{%- liquid
+  capture ph
+    render 'article-handle', article: article
+  endcapture
+  assign ph = ph | strip
+  assign p = all_products[ph]
+  capture look
+    render 'product-look', product: p
+  endcapture
+  assign look = look | strip | split: '|'
+  assign use_photo = false
+  if article.image and settings.journal_art == 'photo'
+    assign use_photo = true
+  elsif article.image and p == blank
+    assign use_photo = true
+  endif
+-%}
+<a class="jc" href="{{ article.url }}">
+  <div class="pic{% if use_photo %} ph{% endif %}" style="--t:{{ look[2] }}">
+    {%- if use_photo -%}{% render 'picture', image: article.image, alt: '', small: true %}{%- elsif p != blank -%}{% render 'product-img', product: p, small: true, alt: '' %}{%- endif -%}
+  </div>
+  <h3>{{ article.title }}</h3>
+  <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%b %d, %Y' }}</time>
+</a>

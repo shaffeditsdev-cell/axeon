@@ -1,0 +1,88 @@
+{% doc %}
+  Opening animation: the logo's X strikes its target O, then the page opens.
+  @example
+  {% render 'intro' %}
+{% enddoc %}
+<div id="intro" aria-hidden="true">
+<svg class="i-fx"><path class="i-bg" fill="#04301f" fill-rule="evenodd"/><circle class="i-open" fill="none" stroke="#0aa650"/><circle class="i-open" fill="none" stroke="#d8ff6a"/><circle class="i-wave" r="1"/><circle class="i-wave" r="1"/><circle class="i-wave" r="1"/><g class="i-sparks"><path d="M0.70 0.07L1.00 0.10"/><path d="M0.60 0.37L1.07 0.65"/><path d="M0.38 0.59L0.54 0.84"/><path d="M0.09 0.69L0.16 1.24"/><path d="M-0.22 0.66L-0.32 0.95"/><path d="M-0.49 0.50L-0.87 0.89"/><path d="M-0.66 0.24L-0.94 0.34"/><path d="M-0.70 -0.07L-1.24 -0.12"/><path d="M-0.60 -0.37L-0.85 -0.52"/><path d="M-0.38 -0.59L-0.68 -1.05"/><path d="M-0.09 -0.69L-0.12 -0.99"/><path d="M0.22 -0.66L0.40 -1.18"/><path d="M0.49 -0.50L0.70 -0.72"/><path d="M0.66 -0.24L1.17 -0.43"/></g></svg>
+<svg class="i-mark" viewBox="0 0 1500 508"><g class="i-l"><path d="M99 29.5H140C206 29.5 234 58 234 122V312M234 146H168C80 146 29 178 29 230C29 274 60 300 110 300C176 300 234 254 234 176" fill="none" stroke="#fff" stroke-width="43"/></g>
+<g class="i-l"><path class="i-x" d="M315 16H370L548 312H496z" fill="#fff"/></g>
+<g class="i-l"><path d="M610 151H827C823 80 783 38 718 38C650 38 604 90 604 167C604 246 652 296 722 296C768 296 796 274 813 251H772" fill="none" stroke="#fff" stroke-width="43"/></g>
+<g class="i-ring"><circle cx="1048" cy="160" r="129" fill="none" stroke="#0aa650" stroke-width="43"/></g><circle class="i-dot" cx="1048" cy="160" r="41" fill="#0aa650"/>
+<g class="i-l"><path d="M1287 309V150C1287 72 1318 30 1364 30C1412 30 1476 76 1476 140M1476 16V309" fill="none" stroke="#fff" stroke-width="47"/></g>
+<g class="i-leg"><g class="i-spin"><path d="M485 16H536L228 491H245V501H165V491H186z" fill="#fff"/></g></g><path class="i-trail" d="M205 501L-120 1011" stroke="#d8ff6a" stroke-width="18" fill="none"/>
+<g class="i-tag"><path d="M487 335H1308L1218 500H374z" fill="#fff"/><path d="M459 468C453 467 452 460 456 452C457 451 459 444 460 436C461 428 463 418 464 415C465 411 467 406 467 402C469 393 476 389 486 392C492 393 492 396 493 410C493 427 495 431 500 420C501 417 503 413 504 412C505 410 506 407 507 404C510 394 517 390 526 391C535 392 537 397 534 407C534 410 532 416 532 421C531 425 529 433 528 438C526 443 525 450 524 454C523 465 518 471 511 469C507 467 507 448 511 441C513 439 513 429 512 430C511 430 510 432 509 435C509 438 507 441 505 442C503 444 502 447 500 451C499 458 493 468 491 469C484 471 482 468 482 455C482 436 481 430 478 436C477 438 476 442 474 445C473 449 471 455 470 459C468 468 466 470 459 468zM536 468C531 466 532 456 536 452C537 452 539 448 540 445C541 441 543 437 544 435C545 433 546 429 548 425C549 421 550 417 551 415C552 414 554 409 555 406C561 390 576 386 581 398C585 406 584 464 580 467C575 471 568 468 566 461C564 450 554 451 549 463C547 468 541 470 536 468zM595 467C593 465 592 464 593 463C593 462 594 454 596 445C597 437 599 428 600 426C600 424 602 417 603 412C605 394 608 391 623 392C648 392 657 406 645 424C641 431 640 433 642 438C644 442 641 464 638 466C630 474 620 466 624 455C628 444 626 438 620 438C614 438 613 439 611 453C609 469 602 474 595 467zM656 468C651 467 651 460 655 449C656 446 657 440 658 436C660 418 666 398 669 394C674 388 681 391 682 400C683 408 687 408 691 401C693 396 700 391 703 391C709 391 710 400 704 407C702 409 700 412 698 414C697 416 695 419 694 421C690 425 690 431 694 443C700 463 700 468 691 468C685 469 683 467 682 459C681 447 677 444 673 450C671 452 670 454 668 463C666 469 663 470 656 468zM714 468C707 467 706 462 711 450C711 448 713 441 714 435C715 425 718 412 722 398C725 390 756 388 760 396C764 402 761 405 749 406C739 406 738 407 736 414C736 418 738 421 745 421C754 421 756 423 754 430C752 435 751 435 741 436C732 437 730 438 729 445C729 452 731 453 739 453C748 453 751 457 748 465C746 469 726 471 714 468zM776 468C769 467 768 461 773 446C775 441 776 435 777 431C777 426 778 421 779 419C780 414 778 407 774 407C766 407 769 392 777 392C805 391 811 392 814 396C817 400 816 402 809 405C798 410 797 411 794 434C792 443 790 451 790 452C789 453 788 457 788 460C786 467 783 470 776 468zM814 468C810 465 810 462 812 453C815 443 816 437 818 427C821 405 827 392 834 392C842 392 843 399 837 418C836 421 834 430 833 437C829 465 824 473 814 468zM847 469C841 467 841 461 845 447C846 443 848 433 849 426C852 406 857 393 863 391C869 390 873 394 875 405C877 415 878 416 882 411C884 409 886 406 886 404C888 393 893 389 899 392C903 395 904 401 901 409C900 411 898 419 897 427C896 435 894 444 893 447C892 450 891 456 890 459C887 474 872 473 870 458C867 440 861 440 858 458C857 467 853 470 847 469zM912 467C905 461 903 449 907 433C914 404 915 402 923 395C935 384 955 390 959 405C962 416 949 423 944 413C937 398 928 406 928 427C928 431 927 433 926 434C919 440 921 455 928 454C936 452 938 444 933 436C931 434 930 432 931 432C935 428 946 426 952 429C956 431 956 430 953 450C949 468 949 468 937 468C933 468 927 468 923 469C915 469 915 469 912 467zM993 468C989 466 990 448 996 428C997 425 999 417 1000 411C1001 399 1002 398 1006 394C1014 387 1022 394 1018 404C1018 407 1016 414 1015 420C1014 426 1013 434 1012 437C1011 440 1009 446 1008 452C1006 467 1002 472 993 468zM1024 468C1021 467 1020 463 1022 456C1022 453 1023 446 1024 441C1025 435 1027 427 1028 423C1030 418 1031 411 1032 407C1035 386 1051 385 1055 406C1058 423 1060 423 1063 407C1065 397 1066 395 1071 392C1081 387 1083 402 1075 428C1074 432 1072 441 1071 447C1068 465 1065 470 1056 469C1050 468 1049 466 1048 455C1046 436 1043 436 1039 453C1035 467 1031 472 1024 468zM1086 469C1080 468 1079 460 1084 449C1085 447 1086 440 1087 432C1088 425 1090 416 1091 413C1092 410 1093 405 1094 403C1095 393 1100 390 1114 391C1134 393 1139 399 1136 421C1134 441 1133 446 1130 450C1129 453 1128 455 1128 456C1128 465 1105 472 1086 469zM1143 467C1140 465 1140 466 1143 448C1144 443 1146 436 1147 433C1149 428 1150 420 1152 403C1153 398 1159 391 1163 391C1170 391 1173 399 1170 406C1169 408 1168 415 1167 422C1166 429 1164 438 1162 442C1161 446 1160 452 1159 456C1158 468 1151 473 1143 467zM1172 469C1167 467 1166 462 1171 455C1172 453 1174 448 1175 445C1176 442 1178 438 1179 436C1180 434 1181 430 1182 427C1183 425 1185 420 1186 418C1187 416 1189 411 1190 407C1196 391 1210 385 1217 397C1220 401 1221 463 1218 466C1213 472 1205 469 1202 461C1198 450 1187 453 1183 465C1183 466 1181 468 1179 468C1176 469 1175 469 1172 469zM1110 452C1115 446 1120 428 1120 415C1120 404 1112 403 1109 414C1108 417 1107 421 1107 422C1105 426 1102 443 1102 448C1102 453 1107 455 1110 452zM566 437C569 436 569 435 569 428C569 419 568 417 564 424C563 426 562 429 560 430C556 435 560 440 566 437zM1202 437C1205 436 1206 431 1205 425C1204 418 1202 417 1200 423C1199 425 1198 428 1197 429C1193 435 1197 440 1202 437zM629 419C634 414 633 407 626 406C622 405 620 408 619 414C618 422 623 424 629 419zM440 388L440 376L449 376C458 376 458 376 456 378C455 379 453 382 452 384C450 387 449 389 448 390C447 391 445 393 444 395C441 402 440 401 440 388z" fill="#04301f"/></g>
+</svg>
+</div>
+<script data-intro>
+{% raw %}/* Opening: letters rise, the X's long leg flies in and hits the target O, returns to the X, and the page opens from the bullseye.
+   Written in the page so it starts at once and waits for no other file. Tap, key or wheel speeds it up. */
+(() => {
+const root = document.documentElement, el = document.getElementById("intro");
+if (!root.classList.contains("intro") || !el || !el.animate) return;
+const $ = s => el.querySelector(s), $$ = s => [...el.querySelectorAll(s)], W = innerWidth, H = innerHeight;
+const mark = $(".i-mark"), box = mark.getBoundingClientRect(), u = box.width / 1500, cx = box.left + 1048 * u, cy = box.top + 160 * u;
+const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 20;
+/* the moments, in milliseconds */
+const FLY = 330, HIT = 560, BACK = 760, HOME = 1010, OPEN = 1130, END = 1720;
+let rate = 1, t = 0, last = 0, opened = false, hopped = false;
+/* one clock drives every part, so a slow page can delay the opening but never put it out of step */
+const all = [];
+const an = (e, k, o) => { const a = e.animate(k, { fill: "both", ...o }); a.pause(); a.currentTime = 0; all.push([a, t]); return a };
+const mv = (x, y, r = 0, s = 1) => `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+const pop = "cubic-bezier(.2,1.35,.35,1)", dart = "cubic-bezier(.5,0,1,.8)";
+el.classList.add("run");
+$(".i-fx").setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+/* letters and target */
+$$(".i-l").forEach((g, i) => an(g, [{ transform: mv(0, 190), opacity: 0 }, { transform: mv(0, 0), opacity: 1 }], { delay: [0, 45, 90, 170][i], duration: 380, easing: pop }));
+an($(".i-ring"), [{ transform: "scale(0)" }, { transform: "scale(1)" }], { delay: 120, duration: 360, easing: pop });
+an($(".i-dot"), [{ transform: "scale(0)" }, { transform: "scale(1)" }], { delay: 230, duration: 300, easing: pop });
+
+/* the leg flies in along its own line, tip on the bullseye, quivers, then makes one axe-like turn home */
+const X = 563, Y = 144, n = Math.max(1500, H / u), leg = $(".i-leg"), trail = $(".i-trail"), away = mv(X - .537 * n, Y + .843 * n);
+an(leg, [{ transform: away }, { transform: mv(X, Y) }], { delay: FLY, duration: HIT - FLY, easing: dart });
+an(trail, [{ transform: away, opacity: .8 }, { transform: mv(X, Y), opacity: .8 }], { delay: FLY, duration: HIT - FLY, easing: dart });
+an(trail, [{ opacity: .8 }, { opacity: 0 }], { delay: HIT, duration: 120, fill: "forwards" });
+an($(".i-spin"), [0, 5, -4, 3, -1.5, 0].map(r => ({ transform: `rotate(${r}deg)` })), { delay: HIT, duration: BACK - HIT });
+const hop = [...Array(13).keys()].map(i => { const k = i / 12, e = k * k * (3 - 2 * k); return { transform: mv(X * (1 - e), Y * (1 - e) - Math.sin(Math.PI * k) * 210, -360 * e) } });
+
+/* the hit */
+an($(".i-ring"), [{ transform: "scale(1)" }, { transform: "scale(.8)", offset: .14 }, { transform: "scale(1.2)", offset: .42 }, { transform: "scale(.96)", offset: .72 }, { transform: "scale(1)" }], { delay: HIT, duration: 340, fill: "forwards" });
+an($(".i-dot"), [{ transform: "scale(1)", fill: "#d8ff6a" }, { transform: "scale(1.9)", fill: "#d8ff6a", offset: .2 }, { transform: "scale(1)", fill: "#0aa650" }], { delay: HIT, duration: 380, fill: "forwards" });
+an(mark, [0, 1, -.6, .35, -.15, 0].map(k => ({ transform: mv(9 * k, -14 * k) })), { delay: HIT, duration: 240, fill: "forwards" });
+$$(".i-wave").forEach((c, i) => an(c, [{ transform: mv(cx, cy, 0, 130 * u), opacity: .95 }, { transform: mv(cx, cy, 0, (330 + i * 210) * u), opacity: 0 }], { delay: HIT + i * 45, duration: 480, easing: "cubic-bezier(.1,.7,.3,1)", fill: "forwards" }));
+an($(".i-sparks"), [{ transform: mv(cx, cy, 0, 170 * u), opacity: 1 }, { transform: mv(cx, cy, 14, 330 * u), opacity: 0 }], { delay: HIT, duration: 380, easing: "cubic-bezier(.1,.8,.3,1)", fill: "forwards" });
+an($(".i-x"), [{ transform: mv(0, 0) }, { transform: mv(-14, 18, -3), offset: .3 }, { transform: mv(0, 0) }], { delay: HOME - 10, duration: 200, fill: "forwards" });
+an($(".i-tag"), [{ transform: mv(-150, 0), opacity: 0 }, { transform: mv(0, 0), opacity: 1 }], { delay: HOME - 150, duration: 250, easing: "cubic-bezier(.2,.8,.2,1)" });
+
+/* the page opens through the target, and the logo takes its place in the header */
+const bg = $(".i-bg"), rings = $$(".i-open");
+const hole = r => {
+  bg.setAttribute("d", `M0 0H${W}V${H}H0z` + (r > 0 ? `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z` : ""));
+  rings.forEach((c, i) => { const q = r * (1 - i * .17); c.style.display = r > 0 ? "block" : "none"; c.setAttribute("r", q); c.setAttribute("stroke-width", Math.min(26, q * .16) / (1 + i * .7)) });
+};
+rings.forEach(c => { c.setAttribute("cx", cx); c.setAttribute("cy", cy) });
+hole(0);
+const land = () => {
+  opened = true; root.classList.add("landing"); root.classList.remove("intro"); document.dispatchEvent(new Event("axeon:open"));
+  const h = [...document.querySelectorAll(".bar .logo img")].find(i => i.offsetWidth);
+  if (!h) return an(mark, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+  const b = h.getBoundingClientRect();
+  an(mark, [{ transform: mv(0, 0) }, { transform: mv(b.left - box.left, b.top - box.top, 0, b.width / box.width) }], { duration: END - OPEN - 60, easing: "cubic-bezier(.7,0,.2,1)" });
+};
+
+const ends = ["pointerdown", "keydown", "wheel"];
+const skip = () => { rate = 4 };
+ends.forEach(x => addEventListener(x, skip, { passive: true }));
+const done = () => { root.classList.remove("landing", "intro"); el.remove(); ends.forEach(x => removeEventListener(x, skip)) };
+const tick = now => {
+  t += Math.min(last ? now - last : 0, 50) * rate; last = now;
+  if (t >= BACK && !hopped) { hopped = true; an(leg, hop, { duration: HOME - BACK }) }
+  if (t >= OPEN) { if (!opened) land(); hole(41 * u + (far - 41 * u) * Math.pow(Math.min(1, (t - OPEN) / (END - OPEN)), 2.3)) }
+  all.forEach(([a, from]) => a.currentTime = t - from);
+  t < END + 40 ? requestAnimationFrame(tick) : done();
+};
+requestAnimationFrame(tick);
+})();
+{% endraw %}</script>

@@ -1,0 +1,8 @@
+{% doc %}
+  Large page heading.
+  @param {string} title - Heading
+  @param {string} [text] - Line under it
+  @example
+  {% render 'page-head', title: page.title %}
+{% enddoc %}
+<div class="wrap ph1"><h1>{{ title }}</h1>{% if text != blank %}<p>{{ text }}</p>{% endif %}</div>

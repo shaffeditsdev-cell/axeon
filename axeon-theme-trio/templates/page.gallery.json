@@ -1,0 +1,103 @@
+{
+  "sections": {
+    "head": {
+      "type": "page-heading",
+      "settings": {
+        "heading": "Gallery",
+        "text": "Store promotions, expos and campaigns from the road."
+      }
+    },
+    "photos": {
+      "type": "gallery",
+      "settings": {},
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev1",
+            "caption": "Wedding event"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev4",
+            "caption": "Store promotions"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev6",
+            "caption": "FMCG expo"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev2s",
+            "caption": "Wedding event"
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev5",
+            "caption": "Salvation Conference, Kerala"
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev8",
+            "caption": "Chennai Mofussil Bus Terminus"
+          }
+        },
+        "photo_7": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev7",
+            "caption": "FMCG expo"
+          }
+        },
+        "photo_8": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev3",
+            "caption": "Store promotions"
+          }
+        },
+        "photo_9": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev9",
+            "caption": "Chennai Mofussil Bus Terminus"
+          }
+        },
+        "photo_10": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ev10",
+            "caption": "Store promotions"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "photo_7",
+        "photo_8",
+        "photo_9",
+        "photo_10"
+      ]
+    }
+  },
+  "order": [
+    "head",
+    "photos"
+  ]
+}

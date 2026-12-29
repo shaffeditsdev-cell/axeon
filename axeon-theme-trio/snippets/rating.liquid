@@ -1,0 +1,16 @@
+{% doc %}
+  Stars from the standard reviews.rating metafields that review apps fill in.
+  @param {object} product - Product
+  @param {boolean} [show_empty] - Say so when there are no reviews
+  @example
+  {% render 'rating', product: product %}
+{% enddoc %}
+{%- assign count = product.metafields.reviews.rating_count.value | default: 0 -%}
+{%- if count > 0 -%}
+  {%- assign value = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value | times: 1.0 -%}
+  {%- assign shown = value | round: 1 | append: '' -%}
+  {%- unless shown contains '.' -%}{%- assign shown = shown | append: '.0' -%}{%- endunless -%}
+  <span class="rt"><span class="stars" role="img" aria-label="{{ 'product.rated' | t: rating: value }}" style="--p:{{ value | times: 20 }}%"></span><span><span class="of5">{{ shown }} </span>({{ count }})</span></span>
+{%- elsif show_empty -%}
+  <span class="rt">{{ 'product.no_reviews' | t }}</span>
+{%- endif -%}

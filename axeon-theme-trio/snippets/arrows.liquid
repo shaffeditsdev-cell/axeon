@@ -1,0 +1,7 @@
+{% doc %}
+  Previous and next buttons for a scrolling row.
+  @param {string} target - id of the row
+  @example
+  {% render 'arrows', target: 'best' %}
+{% enddoc %}
+<div class="arr"><button type="button" data-roll="{{ target }}|-1" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'l' %}</button><button type="button" data-roll="{{ target }}|1" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'r' %}</button></div>

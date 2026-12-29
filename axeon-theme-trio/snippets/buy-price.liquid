@@ -1,0 +1,8 @@
+{% doc %}
+  Price, saving and points for the chosen size.
+  @param {object} variant - Variant
+  @example
+  {% render 'buy-price', variant: variant %}
+{% enddoc %}
+{% render 'price', variant: variant, saving: true %}
+<p class="tx">{{ 'product.tax' | t }}{% if settings.points_rate > 0 %} {% assign pts = variant.price | times: settings.points_rate | divided_by: 100.0 | round %}{% capture n %}{% render 'thousands', number: pts %}{% endcapture %}{{ 'product.points' | t: points: n }}{% endif %}</p>

@@ -1,0 +1,222 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  capture look
+    render 'product-look', product: product
+  endcapture
+  assign look = look | strip | split: '|'
+  assign asset = look[0] | strip
+  assign lead_image = product.metafields.custom.cutout.value
+  assign own_lead = false
+  if lead_image != blank or asset != blank
+    assign own_lead = true
+  endif
+  assign shown = product.collections.first
+  for c in product.collections
+    if section.settings.crumbs contains c.handle
+      assign shown = c
+    endif
+  endfor
+  assign nl = '<br />'
+  capture subtitle
+    render 'product-field', product: product, key: 'subtitle'
+  endcapture
+  capture maker
+    render 'product-field', product: product, key: 'maker'
+  endcapture
+  assign maker = maker | strip | default: product.vendor
+  capture lead
+    render 'product-field', product: product, key: 'lead'
+  endcapture
+  assign lead = lead | strip
+  if lead == blank
+    assign lead = product.description | strip_html | truncatewords: 45
+  endif
+  capture benefits
+    render 'product-field', product: product, key: 'benefits'
+  endcapture
+  capture uses
+    render 'product-field', product: product, key: 'how_to_use'
+  endcapture
+  capture ingredients
+    render 'product-field', product: product, key: 'ingredients'
+  endcapture
+  capture ing_note
+    render 'product-field', product: product, key: 'ingredients_note'
+  endcapture
+  capture cautions
+    render 'product-field', product: product, key: 'cautions'
+  endcapture
+  assign benefits = benefits | strip
+  assign uses = uses | strip
+  assign ingredients = ingredients | strip
+  assign ing_note = ing_note | strip
+  assign cautions = cautions | strip
+  assign has_details = false
+  if benefits != blank or uses != blank or ingredients != blank
+    assign has_details = true
+  endif
+-%}
+{%- comment -%} Gallery: lead picture first, then every product image that is not the same picture. {%- endcomment -%}
+{%- assign total = 0 -%}
+{%- capture thumbs -%}
+  {%- if own_lead -%}
+    {%- assign total = 1 -%}
+    {%- if lead_image != blank -%}{%- assign big = lead_image | image_url: width: 1600 -%}{%- else -%}{%- assign file = asset | append: '.webp' -%}{%- assign big = file | asset_url -%}{%- endif -%}
+    <button type="button" data-img="{{ big }}" data-kind="{% if look[1] == '1' %}cover{% endif %}" class="{% unless look[1] == '1' %}c{% endunless %}" aria-current="true" aria-label="{{ 'product.photo' | t: number: 1 }}">{% render 'product-img', product: product, small: true, alt: '' %}</button>
+  {%- endif -%}
+  {%- for image in product.images -%}
+    {%- if asset != blank and image.src contains asset -%}{%- continue -%}{%- endif -%}
+    {%- assign total = total | plus: 1 -%}
+    <button type="button" data-img="{{ image | image_url: width: 1600 }}" data-kind="{% if total == 1 %}cover{% else %}full{% endif %}" data-variant-image="{{ image.id }}"{% if total == 1 %} aria-current="true"{% endif %} aria-label="{{ 'product.photo' | t: number: total }}"><img src="{{ image | image_url: width: 240 }}" alt="" width="240" height="240" loading="lazy"></button>
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="wrap" data-product data-section="{{ section.id }}" data-url="{{ product.url }}">
+<nav class="crumb" aria-label="{{ 'general.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>/{% if shown != blank %}<a href="{{ shown.url }}">{{ shown.title }}</a>/{% endif %}<span>{{ product.title }}</span></nav>
+<div class="pd" style="--t:{{ look[2] }};--g:{{ look[3] }}">
+  <div class="gal">
+    <div class="main" data-tilt="5">
+      {%- unless look[1] == '1' -%}{% render 'rings', size: 'min(110vw,900px)' %}{%- endunless -%}
+      {%- capture mc %}{% if look[1] == '1' %}cover{% endif %}{% endcapture -%}
+      {%- render 'product-img', product: product, class: mc, alt: product.title, style: 'view-transition-name:prod', eager: true -%}
+      {%- if total > 1 -%}<div class="gnav"><button type="button" class="ico" data-g="-1" aria-label="{{ 'product.prev_photo' | t }}">{% render 'icon', name: 'l' %}</button><span><b id="gk">1</b> / {{ total }}</span><button type="button" class="ico" data-g="1" aria-label="{{ 'product.next_photo' | t }}">{% render 'icon', name: 'r' %}</button></div>{%- endif -%}
+    </div>
+    <div class="thb"{% if total < 2 %} hidden{% endif %}>{{ thumbs }}</div>
+  </div>
+  <div class="buy">
+    <h1>{{ product.title }}</h1>
+    <p class="su">{% if subtitle != blank %}{{ 'product.by' | t: subtitle: subtitle, maker: maker }}{% else %}{{ maker }}{% endif %}</p>
+    {% render 'rating', product: product, show_empty: true %}
+    <div id="bb">{% render 'buy-price', variant: current %}</div>
+    <p class="ld0">{{ lead }}</p>
+    {%- form 'product', product, id: 'buy-form', data-buy-form: '' -%}
+      <input type="hidden" name="id" value="{{ current.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign oi = forloop.index0 -%}
+          <p class="lb" id="opt-{{ oi }}">{{ option.name }}</p>
+          <div class="szs" role="group" aria-labelledby="opt-{{ oi }}">
+          {%- for value in option.values -%}
+            {%- assign off = false -%}
+            {%- if product.options.size == 1 and product.available -%}{%- assign v = product.variants[forloop.index0] -%}{%- unless v.available -%}{%- assign off = true -%}{%- endunless -%}{%- endif -%}
+            <button type="button" class="chip sz" data-opt="{{ oi }}" data-value="{{ value | escape }}" aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}"{% if off %} disabled{% endif %}>{{ value }}</button>
+          {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+      <div id="ba">
+        <div class="act" data-when="in"{% unless current.available %} hidden{% endunless %}>
+          <div class="qty"><button type="button" data-pq="-1" aria-label="{{ 'product.fewer' | t }}">{% render 'icon', name: 'minus' %}</button><output id="pq">1</output><button type="button" data-pq="1" aria-label="{{ 'product.more' | t }}">{% render 'icon', name: 'plus' %}</button><input type="hidden" name="quantity" value="1"></div>
+          <button class="btn o" name="add" data-buy="add">{{ 'product.add' | t }}</button>
+          <button type="button" class="btn bn" data-magnet data-buy="now">{{ 'product.buy_now' | t }}</button>
+        </div>
+        <div class="act" data-when="out"{% if current.available %} hidden{% endif %}><button type="button" class="btn bn" disabled>{{ 'product.sold_out' | t }}</button></div>
+      </div>
+    {%- endform -%}
+    <ul class="perks">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+      {%- when 'perk' -%}
+        {%- assign line = block.settings.text -%}
+        {%- if block.settings.axe_text != blank and product.title contains 'Axe Brand' -%}{%- assign line = block.settings.axe_text -%}{%- endif -%}
+        <li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}{{ line }}</li>
+      {%- when '@app' -%}<li>{% render block %}</li>
+      {%- endcase -%}
+    {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{%- for v in product.variants -%}<template data-variant="{{ v.id }}" data-options="{{ v.options | join: '¦' | escape }}" data-available="{{ v.available }}" data-price="{% render 'money', amount: v.price %}" data-image="{{ v.featured_image.id }}">{% render 'buy-price', variant: v %}</template>{%- endfor -%}
+</div>
+<section class="wrap sec"><div class="det" style="--t:{{ look[2] }}">
+{%- if benefits != blank -%}
+  <div class="dt full t"><h2>{{ 'product.does' | t }}</h2><dl>{% assign rows = benefits | newline_to_br | split: nl %}{% for row in rows %}{% assign bits = row | strip | split: '|' %}{% if bits.size > 0 %}<div><dt>{{ bits[0] | strip }}</dt><dd>{{ bits[1] | strip }}</dd></div>{% endif %}{% endfor %}</dl></div>
+{%- endif -%}
+{%- if uses != blank -%}
+  <div class="dt"><h2>{{ 'product.how' | t }}</h2><ol>{% assign rows = uses | newline_to_br | split: nl %}{% for row in rows %}{% assign line = row | strip %}{% if line != blank %}<li><span>{{ line }}</span></li>{% endif %}{% endfor %}</ol></div>
+{%- endif -%}
+{%- if has_details -%}
+  <div class="dt{% if uses == blank %} full{% endif %}"><h2>{% if ingredients != blank %}{{ 'product.inside' | t }}{% else %}{{ 'product.good_to_know' | t }}{% endif %}</h2>
+  {%- if ingredients != blank -%}<ul class="ings">{% assign rows = ingredients | newline_to_br | split: nl %}{% for row in rows %}{% assign line = row | strip %}{% if line != blank %}<li>{{ line }}</li>{% endif %}{% endfor %}</ul>{% if ing_note != blank %}<p class="note">{{ ing_note }}</p>{% endif %}
+  {%- elsif cautions == blank -%}<p>{{ 'product.no_ingredients' | t }}</p>{%- endif -%}
+  {%- if cautions != blank -%}<ul class="care">{% assign rows = cautions | newline_to_br | split: nl %}{% for row in rows %}{% assign line = row | strip %}{% if line != blank %}<li>{{ line }}</li>{% endif %}{% endfor %}</ul>{%- endif -%}
+  </div>
+{%- endif -%}
+{%- if product.description != blank -%}{%- if section.settings.full_description or has_details == false -%}<div class="dt full"><h2>{{ 'product.good_to_know' | t }}</h2><div class="prose">{{ product.description }}</div></div>{%- endif -%}{%- endif -%}
+</div></section>
+{%- if product.available -%}<div class="stick"><span><b id="sp">{% render 'money', amount: current.price %}</b></span><button type="button" class="btn" data-buy="add">{{ 'product.add' | t }}</button></div>{%- endif -%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_description",
+      "label": "Always show the full Shopify description as well",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "crumbs",
+      "label": "Collections preferred in the breadcrumb",
+      "default": "medicated-oils balms-inhalers beauty-skincare",
+      "info": "Collection handles, separated by spaces."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "perk",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "seal",
+              "label": "Seal"
+            },
+            {
+              "value": "lock",
+              "label": "Padlock"
+            },
+            {
+              "value": "chat",
+              "label": "Speech bubble"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "bag",
+              "label": "Bag"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Ships the same or next working day"
+        },
+        {
+          "type": "text",
+          "id": "axe_text",
+          "label": "Text for Axe Brand products"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

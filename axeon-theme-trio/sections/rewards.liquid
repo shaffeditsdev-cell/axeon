@@ -1,0 +1,70 @@
+<div class="wrap" style="padding-bottom:clamp(64px,8vw,128px)"><div class="pts" style="margin:0">{% for i in (1..3) %}{% assign a = 'big' | append: i %}{% assign b = 'small' | append: i %}<p><b>{{ section.settings[a] }}</b>{{ section.settings[b] }}</p>{% endfor %}</div>
+<div class="det" style="margin-top:16px;--t:#fbe7a1"><div class="dt"><h2>{{ section.settings.calc_heading }}</h2><form class="f" data-noop><label>{{ 'rewards.spend' | t }}<input id="calc" type="number" min="0" step="100" value="800" inputmode="numeric" data-rate="{{ settings.points_rate }}" data-text="{{ 'rewards.result_html' | t: points: '[p]', money: '[m]' | escape }}"></label></form><p id="calcout" style="font-size:22px;margin-top:20px"></p></div>
+<div class="dt t"><h2>{{ section.settings.refer_heading }}</h2><ol>{% assign rows = section.settings.steps | newline_to_br | split: '<br />' %}{% for row in rows %}<li><span>{{ row | strip }}</span></li>{% endfor %}</ol></div></div></div>
+
+{% schema %}
+{
+  "name": "Rewards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "big1",
+      "label": "First figure",
+      "default": "5 points per ₹1"
+    },
+    {
+      "type": "text",
+      "id": "small1",
+      "label": "First text",
+      "default": "on every purchase"
+    },
+    {
+      "type": "text",
+      "id": "big2",
+      "label": "Second figure",
+      "default": "100 points = ₹1"
+    },
+    {
+      "type": "text",
+      "id": "small2",
+      "label": "Second text",
+      "default": "off any order, with no minimum"
+    },
+    {
+      "type": "text",
+      "id": "big3",
+      "label": "Third figure",
+      "default": "₹100 each"
+    },
+    {
+      "type": "text",
+      "id": "small3",
+      "label": "Third text",
+      "default": "when you refer a friend"
+    },
+    {
+      "type": "text",
+      "id": "calc_heading",
+      "label": "Calculator heading",
+      "default": "Try the numbers"
+    },
+    {
+      "type": "text",
+      "id": "refer_heading",
+      "label": "Referral heading",
+      "default": "Refer a friend"
+    },
+    {
+      "type": "textarea",
+      "id": "steps",
+      "label": "Referral steps, one per line",
+      "default": "Share your unique referral link.\nYour friend gets ₹100 off a first order of ₹1,000 or more.\nAfter their first purchase, you get ₹100 off your next order of ₹1,000 or more."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rewards"
+    }
+  ]
+}
+{% endschema %}

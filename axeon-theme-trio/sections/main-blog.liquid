@@ -1,0 +1,26 @@
+{%- assign h = section.settings.heading | default: blog.title -%}
+{%- render 'page-head', title: h, text: section.settings.text -%}
+{%- paginate blog.articles by 24 -%}
+<div class="wrap jg" style="padding-bottom:clamp(64px,8vw,128px)">{% for article in blog.articles %}{% render 'article-card', article: article %}{% endfor %}</div>
+{% render 'pagination', paginate: paginate %}
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Journal"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Health and wellness reading from the Axeon team."
+    }
+  ]
+}
+{% endschema %}

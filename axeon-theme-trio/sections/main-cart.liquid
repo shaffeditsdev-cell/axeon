@@ -1,0 +1,16 @@
+{%- assign cart_title = 'cart.title' | t -%}
+{%- render 'page-head', title: cart_title -%}
+<div class="wrap" id="cartpage" data-section="{{ section.id }}" style="padding-bottom:clamp(64px,8vw,128px)">
+{%- if cart.item_count > 0 -%}
+<div class="cartg"><div>{% render 'cart-lines' %}</div><form class="info" action="{{ routes.cart_url }}" method="post"><div>{% render 'cart-ship' %}</div><p class="sum"><span>{{ 'cart.subtotal' | t }}</span><b>{% render 'money', amount: cart.total_price %}</b></p>
+{%- assign pts = cart.total_price | times: settings.points_rate | divided_by: 100.0 | round -%}{%- capture n %}{% render 'thousands', number: pts %}{% endcapture -%}
+<p>{% if settings.points_rate > 0 %}{{ 'cart.points' | t: points: n }} {% endif %}{{ 'cart.shipping_note' | t }}</p>{% for d in cart.cart_level_discount_applications %}<p>{{ d.title }}: −{% render 'money', amount: d.total_allocated_amount %}</p>{% endfor %}<button class="btn" name="checkout">{{ 'cart.checkout' | t }}</button></form></div>
+{%- else -%}{% render 'cart-empty' %}{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  assign first = p.selected_or_first_available_variant
+  for v in p.variants
+    if v.available and v.title == s.size
+      assign first = v
+    endif
+  endfor
+  assign one = section.blocks.first.settings
+-%}
+<section class="hero h3" data-h3 data-src="{{ 'hero3d.js' | asset_url }}" data-box="{{ 'hero3d-box.webp' | asset_url }}" data-label="{{ 'hero3d-label.webp' | asset_url }}" style="--a:{{ one.light }};--b:{{ one.dark }}" aria-label="{{ p.title | default: s.heading | escape }}">
+  <span class="h3-row" aria-hidden="true">{{ one.word }}</span>
+  <img class="h3-still" src="{{ 'hero3d-still.webp' | asset_url }}" alt="" width="900" height="1080" fetchpriority="high">
+  <canvas aria-hidden="true"></canvas>
+  <div class="h3-stage" tabindex="0" role="img" aria-label="{{ 'hero3d.stage' | t }}"></div>
+  <div class="wrap">
+    <div class="h3-tx">
+      <h1 class="ht">{{ s.heading }}</h1>
+      <div class="h3-says" aria-live="polite">{% for block in section.blocks %}<p data-say{% unless forloop.first %} hidden{% endunless %}>{{ block.settings.text }}</p>{% endfor %}</div>
+      {%- if p != blank %}
+      <div class="h3-buy">
+        <div class="szs" role="group" aria-label="{{ 'product.size' | t }}">{% for v in p.variants %}<button type="button" class="chip" data-h3-size="{{ v.id }}" data-price="{% render 'money', amount: v.price %}" data-label="{{ v.title | escape }}" aria-pressed="{% if v.id == first.id %}true{% else %}false{% endif %}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}</button>{% endfor %}</div>
+        <div class="h3-go"><button type="button" class="btn w" data-add="{{ first.id }}"{% unless first.available %} disabled{% endunless %}><span>{{ 'product.add' | t }}</span><span class="pr">{% render 'money', amount: first.price %}</span></button><a class="lnk" href="{{ p.url }}">{{ 'product.details' | t }}</a></div>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="h3-moods" role="group" aria-label="{{ 'hero3d.moods' | t }}">
+    {%- for block in section.blocks -%}
+      {%- assign x = block.settings -%}
+      <button type="button" data-mood data-word="{{ x.word | escape }}" data-kind="{{ x.kind }}" data-light="{{ x.light }}" data-dark="{{ x.dark }}" data-ink="{{ x.ink }}" data-oil="{{ x.oil }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ x.word | escape }}" {{ block.shopify_attributes }}><i style="background:{{ x.light }}">{% if x.image != blank or x.image_asset != blank %}{% render 'picture', image: x.image, asset: x.image_asset, alt: '', eager: true, small: true %}{% else %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.6 4.6 5.6 7.7 5.6 10.7a5.6 5.6 0 0 1-11.2 0C6.4 10.7 8.4 7.6 12 3z" fill="currentColor"/></svg>{% endif %}</i></button>
+    {%- endfor -%}
+  </div>
+  <p class="h3-hint" aria-hidden="true"><svg viewBox="0 0 34 16"><path d="M1 8h32M7 2 1 8l6 6M27 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{{ 'hero3d.hint' | t }}</p>
+  <button type="button" class="ico h3-pause" data-h3-pause aria-label="{{ 'hero3d.pause' | t }}" data-off="{{ 'hero3d.pause' | t }}" data-on="{{ 'hero3d.play' | t }}"><span data-i="pause">{% render 'icon', name: 'pause' %}</span><span data-i="play" hidden>{% render 'icon', name: 'play' %}</span></button>
+</section>
+<script src="{{ 'hero3d.js' | asset_url }}" async fetchpriority="low"></script>
+
+{% schema %}
+{
+  "name": "3D hero",
+  "settings": [
+    { "type": "paragraph", "content": "The 3D model is Axe Brand Universal Oil. Choose that product here so the sizes and price match it." },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "size", "label": "Size selected first", "info": "Exactly as the size is named, for example 28 ml." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A handy medicine for the home" }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "mood",
+      "name": "Mood",
+      "settings": [
+        { "type": "text", "id": "word", "label": "Big word", "default": "Relief" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        {
+          "type": "select", "id": "kind", "label": "Floating objects", "default": "drop",
+          "options": [
+            { "value": "drop", "label": "Oil drops" },
+            { "value": "mint", "label": "Mint leaves" },
+            { "value": "euca", "label": "Eucalyptus leaves" },
+            { "value": "crystal", "label": "Crystals" },
+            { "value": "berry", "label": "Red berries" }
+          ]
+        },
+        { "type": "image_picker", "id": "image", "label": "Button picture" },
+        { "type": "text", "id": "image_asset", "label": "Built-in image name", "info": "Used when no image is picked." },
+        { "type": "header", "content": "Colours" },
+        { "type": "color", "id": "light", "label": "Light", "default": "#15925a" },
+        { "type": "color", "id": "dark", "label": "Dark", "default": "#04301f" },
+        { "type": "color", "id": "ink", "label": "Big word", "default": "#ffffff" },
+        { "type": "color", "id": "oil", "label": "Oil in the bottle", "default": "#dff5e8" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "3D hero", "blocks": [{ "type": "mood" }] }]
+}
+{% endschema %}

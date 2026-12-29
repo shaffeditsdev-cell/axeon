@@ -1,0 +1,74 @@
+{%- assign n = 0 -%}
+{%- capture cards -%}{%- for block in section.blocks -%}{%- if block.settings.product.handle == product.handle -%}{%- assign n = n | plus: 1 -%}{% render 'review-card', block: block %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if n > 0 -%}
+<section class="rev sec"><div class="wrap head"><h2>{{ section.settings.heading }}</h2>{% if n > 2 %}{% render 'arrows', target: section.id %}{% endif %}</div>
+<div class="row rv-row" id="{{ section.id }}" tabindex="0" aria-label="{{ section.settings.heading | escape }}">{{ cards }}</div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reviews of this product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What buyers say"
+    },
+    {
+      "type": "paragraph",
+      "content": "Only reviews whose product matches the page are shown."
+    }
+  ],
+  "max_blocks": 50,
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Name",
+          "default": "Customer"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "default": 5,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Month",
+          "default": "May 2026"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Reviews of this product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+{%- assign a = '404.title' | t -%}{%- assign b = '404.text' | t -%}
+{%- render 'page-head', title: a, text: b -%}
+<div class="wrap" style="padding-bottom:120px"><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.shop_all' | t }}</a></div>
+
+{% schema %}
+{
+  "name": "Page not found",
+  "settings": []
+}
+{% endschema %}

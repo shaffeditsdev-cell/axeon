@@ -337,13 +337,6 @@ html.lenis{scroll-behavior:auto}
 .mo [data-par],.mo .tile .pk,.mo .of img{transition:none}
 .mo .main [class*=ring]{z-index:-1}
 
-/* opening */
-#intro{display:none}
-.intro #intro{display:grid;position:fixed;inset:0;z-index:90;place-items:center;background:#04301f;animation:gone .3s 6s forwards}
-#intro.out{display:grid;position:fixed;inset:0;z-index:90;place-items:center;pointer-events:none}
-@keyframes gone{to{opacity:0;visibility:hidden}}
-#intro svg{position:absolute;width:min(150vw,900px);overflow:visible}#intro circle{fill:none;stroke:#25c673;stroke-width:1.2;opacity:.65}
-.in-logo img{width:min(52vw,250px);height:auto;max-width:none}
 
 /* buttons */
 .btn{position:relative;overflow:hidden;isolation:isolate;--f:var(--deep)}
@@ -469,3 +462,15 @@ details p{animation:up .45s var(--ease)}
 .mc ul{margin-inline:-20px}
 #main{overflow-x:clip}
 @media (min-width:821px) and (max-width:1240px){.stage{bottom:92px;height:68%}}
+/* ===== opening animation ===== */
+#intro{display:none}
+.intro #intro,.landing #intro{display:block;position:fixed;inset:0;z-index:90;background:#04301f;animation:gone .3s 6s forwards}
+#intro.run{background:none!important;animation:none!important}.landing #intro{pointer-events:none}
+@keyframes gone{to{visibility:hidden;opacity:0}}
+#intro svg{position:absolute;overflow:visible}.i-fx{left:0;top:0;width:100%;height:100%}
+.i-mark{--w:min(80vw,620px);width:var(--w);height:calc(var(--w)*.3387);left:calc(50% - var(--w)/2);top:calc(44% - var(--w)*.17);transform-origin:0 0;will-change:transform}
+#intro:not(.run) .i-mark{visibility:hidden}
+.i-ring,.i-dot{transform-origin:1048px 160px}.i-spin{transform-origin:510px 16px}.i-leg{transform-origin:355px 258px}.i-x{transform-origin:430px 160px}
+.i-wave{fill:none;stroke:#25c673;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:0}
+.i-sparks{stroke:#d8ff6a;stroke-width:3;stroke-linecap:round;opacity:0}.i-sparks path{vector-effect:non-scaling-stroke}
+.intro .bar .logo,.landing .bar .logo{visibility:hidden}

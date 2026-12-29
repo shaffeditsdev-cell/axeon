@@ -1,0 +1,13 @@
+{% doc %}
+  Small tinted product tile.
+  @param {object} product - Product
+  @example
+  {% render 'product-thumb', product: product %}
+{% enddoc %}
+{%- liquid
+  capture look
+    render 'product-look', product: product
+  endcapture
+  assign look = look | strip | split: '|'
+-%}
+<span class="th{% if look[1] == '1' %} ph{% endif %}" style="--t:{{ look[2] }}">{% render 'product-img', product: product, small: true, alt: '' %}</span>

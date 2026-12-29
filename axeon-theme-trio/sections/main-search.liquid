@@ -1,0 +1,15 @@
+{%- capture heading -%}{% if search.performed %}{{ 'search.for' | t: terms: search.terms }}{% else %}{{ 'general.search' | t }}{% endif %}{%- endcapture -%}
+{%- render 'page-head', title: heading -%}
+<div class="wrap" style="padding-bottom:clamp(64px,8vw,128px)">
+<form class="f" action="{{ routes.search_url }}" style="margin-bottom:36px;max-width:640px"><label>{{ 'search.label' | t }}<input type="search" name="q" value="{{ search.terms | escape }}"></label><input type="hidden" name="type" value="product"></form>
+{%- if search.performed -%}{%- paginate search.results by 24 -%}
+<div class="grid">{% for item in search.results %}{% if item.object_type == 'product' %}{% render 'product-card', product: item %}{% elsif item.object_type == 'article' %}{% render 'article-card', article: item %}{% else %}<a class="jc" href="{{ item.url }}"><h3>{{ item.title }}</h3></a>{% endif %}{% else %}<p style="grid-column:1/-1">{{ 'search.nothing' | t: terms: search.terms }}</p>{% endfor %}</div>
+{% render 'pagination', paginate: paginate %}{%- endpaginate -%}{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

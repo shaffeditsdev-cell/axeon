@@ -1,0 +1,182 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Axeon",
+    "theme_version": "1.0.0",
+    "theme_author": "Shaff Edits",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/en"
+  },
+  {
+    "name": "Contact details",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "address",
+        "label": "Address",
+        "default": "Second Floor, Old No.120, New No.249, Vikas Mantra Tower, Ramakrishna Mutt Rd, Mandaveli, Chennai, Tamil Nadu 600028"
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Phone",
+        "default": "+91 044 2461 0717"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Email",
+        "default": "admin@axeonindia.com"
+      },
+      {
+        "type": "text",
+        "id": "map_url",
+        "label": "Map link",
+        "default": "https://www.google.com/maps/search/?api=1&query=Vikas+Mantra+Tower+Ramakrishna+Mutt+Road+Mandaveli+Chennai"
+      }
+    ]
+  },
+  {
+    "name": "Shop by need",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "needs",
+        "label": "Needs",
+        "default": "Headache | giddiness and dizziness\nBlocked nose | colds and congestion\nAching muscles | backs, knees and shoulders\nMotion sickness | on the road\nInsect bites | itch and sting\nDry skin | that needs moisture\nDull skin | dark spots and uneven tone\nHair fall | and thinning",
+        "info": "One per line: Need | short text. Tag products with the need, for example Headache."
+      }
+    ]
+  },
+  {
+    "name": "Prices and rewards",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "compact_inr",
+        "label": "Show rupees as ₹123 instead of the store format",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_ship",
+        "label": "Free shipping from (₹)",
+        "default": 499,
+        "info": "Fills the bar in the cart. Set 0 to hide it. The shipping rate itself is set in Shopify."
+      },
+      {
+        "type": "number",
+        "id": "points_rate",
+        "label": "Loyalty points per ₹1",
+        "default": 5,
+        "info": "Display only. Set 0 to hide."
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "c_btn",
+        "label": "Buttons",
+        "default": "#0a7f42"
+      },
+      {
+        "type": "color",
+        "id": "c_brand",
+        "label": "Brand green",
+        "default": "#0e9c52"
+      },
+      {
+        "type": "color",
+        "id": "c_deep",
+        "label": "Deep green",
+        "default": "#06402b"
+      },
+      {
+        "type": "color",
+        "id": "c_night",
+        "label": "Darkest green",
+        "default": "#04291c"
+      },
+      {
+        "type": "color",
+        "id": "c_mint",
+        "label": "Pale green",
+        "default": "#e4f2ea"
+      },
+      {
+        "type": "color",
+        "id": "c_ink",
+        "label": "Text",
+        "default": "#0d1f18"
+      },
+      {
+        "type": "color",
+        "id": "c_red",
+        "label": "Offer tag",
+        "default": "#c62f1a"
+      }
+    ]
+  },
+  {
+    "name": "Animation",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "motion",
+        "label": "Scroll and hover animation",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "intro",
+        "label": "Logo opening on the first visit",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Journal",
+    "settings": [
+      {
+        "type": "select",
+        "id": "journal_art",
+        "label": "Pictures on journal cards",
+        "default": "product",
+        "options": [
+          {
+            "value": "product",
+            "label": "Matching product"
+          },
+          {
+            "value": "photo",
+            "label": "The article’s own image"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "text",
+        "id": "hints",
+        "label": "Suggested searches",
+        "default": "Headache, Blocked nose, Menthol, Bioqur, Dry skin"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

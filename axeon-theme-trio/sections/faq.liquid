@@ -1,0 +1,82 @@
+<div class="wrap two" style="padding-bottom:clamp(64px,8vw,128px)"><div>
+{%- assign opened = false -%}{%- assign first_group = true -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'group' -%}<h2 style="font-size:32px;margin:{% if first_group %}0{% else %}48px{% endif %} 0 8px" {{ block.shopify_attributes }}>{{ block.settings.title }}</h2>{%- assign first_group = false -%}
+  {%- else -%}<details {% unless opened %}open{% endunless %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}{% render 'icon', name: 'plus' %}</summary><p>{{ block.settings.answer }}</p></details>{%- assign opened = true -%}{%- endif -%}
+{%- endfor -%}
+</div><div class="info"><h2 style="font-size:32px">{{ section.settings.side_heading }}</h2><p>{{ section.settings.side_text }}</p><a class="btn" style="justify-self:start" href="{{ section.settings.link }}">{{ section.settings.button }}</a><div><b>{{ 'contact.support' | t }}</b><a href="tel:{{ settings.phone | remove: ' ' }}">{{ settings.phone }}</a></div></div></div>
+
+{% schema %}
+{
+  "name": "Questions and answers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "side_heading",
+      "label": "Side heading",
+      "default": "Still need a hand?"
+    },
+    {
+      "type": "text",
+      "id": "side_text",
+      "label": "Side text",
+      "default": "Contact us and we will get back to you as soon as possible."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group title",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shipping"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Questions and answers",
+      "blocks": [
+        {
+          "type": "group"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

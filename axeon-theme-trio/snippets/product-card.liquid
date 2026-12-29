@@ -1,0 +1,60 @@
+{% doc %}
+  Product card with hover photo, offer tag and quick add.
+  @param {object} product - Product
+  @example
+  {% render 'product-card', product: product %}
+{% enddoc %}
+{%- liquid
+  capture look
+    render 'product-look', product: product
+  endcapture
+  assign look = look | strip | split: '|'
+  assign hover = look[4] | strip
+  assign best = 0
+  for v in product.variants
+    if v.available
+      capture n
+        render 'percent', variant: v
+      endcapture
+      assign n = n | strip | plus: 0
+      if n > best
+        assign best = n
+      endif
+    endif
+  endfor
+  capture subtitle
+    render 'product-field', product: product, key: 'subtitle'
+  endcapture
+-%}
+<article class="card" style="--t:{{ look[2] }};--g:{{ look[3] }}">
+  <div class="pic{% if look[1] == '1' %} ph{% endif %}" data-tilt="7">
+    <a href="{{ product.url }}" data-prod aria-label="{{ product.title | escape }}">
+      {%- render 'product-img', product: product, class: 'p1', alt: product.title -%}
+      {%- if hover != blank -%}
+        {%- assign file = hover | prepend: 's-' | append: '.webp' -%}
+        <img class="p2" data-src="{{ file | asset_url }}" alt="" width="640" height="640">
+      {%- elsif product.images.size > 1 and look[0] == blank -%}
+        <img class="p2" data-src="{{ product.images[1] | image_url: width: 640 }}" alt="" width="640" height="640">
+      {%- endif -%}
+    </a>
+    {%- if product.available == false -%}
+      <span class="tag so">{{ 'product.sold_out' | t }}</span>
+    {%- elsif best > 0 -%}
+      <span class="tag">{% if product.variants.size > 1 %}{{ 'product.save_up_to' | t: percent: best }}{% else %}{{ 'product.save' | t: percent: best }}{% endif %}</span>
+    {%- endif -%}
+    {%- if product.available -%}
+      {%- if product.variants.size > 1 -%}
+        <div class="pop">{% for v in product.variants %}<button type="button" data-add="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}</button>{% endfor %}</div>
+        <button type="button" class="add" data-pop aria-expanded="false" aria-label="{{ 'product.choose_size' | t: title: product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+      {%- else -%}
+        <button type="button" class="add" data-add="{{ product.variants.first.id }}" aria-label="{{ 'product.add_named' | t: title: product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="t">
+    <h3><a href="{{ product.url }}" data-prod>{{ product.title }}</a></h3>
+    <p>{{ subtitle }}</p>
+    {% render 'price-from', product: product %}
+    {% render 'rating', product: product %}
+  </div>
+</article>

@@ -1,0 +1,16 @@
+{% doc %}
+  Progress towards free shipping.
+  @example
+  {% render 'cart-ship' %}
+{% enddoc %}
+{%- if settings.free_ship > 0 -%}
+{%- liquid
+  assign goal = settings.free_ship | times: 100
+  assign left = goal | minus: cart.total_price
+  assign w = cart.total_price | times: 100.0 | divided_by: goal | at_most: 100
+  capture m
+    render 'money', amount: left
+  endcapture
+-%}
+<div class="ship" style="--w:{{ w }}%">{% if left > 0 %}{{ 'cart.ship_left' | t: amount: m }}{% else %}{{ 'cart.ship_done' | t }}{% endif %}<i></i></div>
+{%- endif -%}

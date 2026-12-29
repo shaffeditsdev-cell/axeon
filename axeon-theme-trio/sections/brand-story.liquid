@@ -1,0 +1,85 @@
+<section class="story"><div class="wrap st-q"><blockquote data-words>“{{ section.settings.quote }}”</blockquote></div>
+<div class="st-x" data-expand><div class="st-pin"><div class="st-img">{% render 'picture', image: section.settings.image, asset: section.settings.image_asset, alt: section.settings.image_alt %}</div><div class="wrap st-cap"><h2>{{ section.settings.image_heading }}</h2><p>{{ section.settings.text }}</p>{% if section.settings.link != blank %}<a class="btn w" data-magnet href="{{ section.settings.link }}">{{ section.settings.button }}</a>{% endif %}</div></div></div>
+<div class="wrap"><ol class="tl">{% for block in section.blocks %}<li {{ block.shopify_attributes }}><b>{{ block.settings.title }}</b>{{ block.settings.text }}</li>{% endfor %}</ol></div></section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "Every bottle carries within it three generations of care, attention & relief."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Built-in image name",
+      "info": "Used when no image is picked."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Description of the image"
+    },
+    {
+      "type": "text",
+      "id": "image_heading",
+      "label": "Heading on the image",
+      "default": "Chennai, since 2007"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Read our story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "milestone",
+      "name": "Milestone",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "2007"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand story",
+      "blocks": [
+        {
+          "type": "milestone"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

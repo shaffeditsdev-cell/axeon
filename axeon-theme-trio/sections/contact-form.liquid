@@ -1,0 +1,40 @@
+<div class="wrap two" style="padding-bottom:clamp(64px,8vw,128px)">
+{%- form 'contact', class: 'f' -%}
+  {%- if form.posted_successfully? -%}<p class="info" role="status">{{ 'contact.thanks' | t }}</p>{%- endif -%}
+  {%- if form.errors -%}<div role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+  <label>{{ 'contact.name' | t }}<input name="contact[name]" required autocomplete="name"></label>
+  <label>{{ 'contact.your_email' | t }}<input name="contact[email]" type="email" required autocomplete="email"></label>
+  {%- assign rows = section.settings.purposes | newline_to_br | split: '<br />' -%}
+  <label>{{ 'contact.purpose' | t }}<select name="contact[Purpose]">{% for row in rows %}{% assign o = row | strip %}<option{% if forloop.index == section.settings.preselect %} selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+  <label>{{ 'contact.message' | t }}<textarea name="contact[body]" rows="6" required></textarea></label>
+  <button class="btn" style="justify-self:start">{{ 'contact.send' | t }}</button>
+{%- endform -%}
+{% render 'contact-info' %}</div>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "purposes",
+      "label": "Purposes, one per line",
+      "default": "Order enquiry\nRetail / distributor / wholesale enquiry\nProduct info"
+    },
+    {
+      "type": "range",
+      "id": "preselect",
+      "label": "Purpose picked at first",
+      "default": 1,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

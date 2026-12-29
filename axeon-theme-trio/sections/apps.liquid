@@ -1,0 +1,18 @@
+<div class="wrap sec">{% for block in section.blocks %}{% render block %}{% endfor %}</div>
+
+{% schema %}
+{
+  "name": "App blocks",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "App blocks"
+    }
+  ]
+}
+{% endschema %}

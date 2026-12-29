@@ -1,0 +1,181 @@
+{% doc %}
+  Extra product text. Reads the metafield custom.<key> first, then the default for the product's handle.
+  @param {object} product - Product
+  @param {string} key - subtitle, maker, lead, benefits, how_to_use, ingredients, ingredients_note, cautions or needs
+  @example
+  {% render 'product-field', product: product, key: 'subtitle' %}
+{% enddoc %}
+{%- assign own = product.metafields.custom[key].value -%}
+{%- if own != blank -%}{{ own }}
+{%- else -%}
+{%- case key -%}
+{%- when 'subtitle' -%}{%- case product.handle -%}
+{%- when 'axe-oil' -%}Medicated oil
+{%- when 'axe-brand-red-flower-oil' -%}Heat oil
+{%- when 'siddhalepa-balm-pain-relief' -%}Traditional herbal formula
+{%- when 'gold-medal-oil' -%}Medicated oil
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}Herbal nasal inhaler
+{%- when 'ammeltz-yoko-yoko' -%}For stiff shoulders, muscular aches
+{%- when 'radian-massage-cream' -%}Warming muscle cream
+{%- when 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots' -%}Skin lightening, fades dark spots
+{%- when 'luminex-nutrient-rich-glow-serum-nanocosmetic-formulation' -%}Nutrient-rich nanocosmetic serum
+{%- when 'zen-moiz-xl-deep-hydration-formula-galactomyces-shea-butter' -%}Deep hydration formula
+{%- when 'nano-zenblock-light-anti-hairfall-solution' -%}Anti-hairfall solution
+{%- when 'immortalix-advanced-peptide-formula-anti-aging-serum-axeon-marketing-india' -%}Anti-ageing peptide serum
+{%- endcase -%}
+{%- when 'maker' -%}{%- case product.handle -%}
+{%- when 'axe-oil' -%}Leung Kai Fook
+{%- when 'axe-brand-red-flower-oil' -%}Leung Kai Fook
+{%- when 'siddhalepa-balm-pain-relief' -%}Siddhalepa
+{%- when 'gold-medal-oil' -%}Man's Brothers Co.
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}Gold Mints Products Co., Ltd
+{%- when 'ammeltz-yoko-yoko' -%}Kobayashi
+{%- when 'radian-massage-cream' -%}Thornton & Ross
+{%- when 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots' -%}Limra
+{%- when 'luminex-nutrient-rich-glow-serum-nanocosmetic-formulation' -%}Bioqur
+{%- when 'zen-moiz-xl-deep-hydration-formula-galactomyces-shea-butter' -%}Bioqur
+{%- when 'nano-zenblock-light-anti-hairfall-solution' -%}Bioqur
+{%- when 'immortalix-advanced-peptide-formula-anti-aging-serum-axeon-marketing-india' -%}Bioqur
+{%- endcase -%}
+{%- when 'lead' -%}{%- case product.handle -%}
+{%- when 'axe-oil' -%}Renowned worldwide for over 90 years. A pure, pleasantly scented oil for gentle relief from giddiness, headaches, blocked noses, colds, stomach-aches, insect bites, and rheumatic and muscular pains.
+{%- when 'axe-brand-red-flower-oil' -%}Also known as Axe Brand Heat Oil. A blend designed to alleviate rheumatic and muscular pain, with relief for sore muscles and joints from sprains and stiffness due to exercise or sports.
+{%- when 'siddhalepa-balm-pain-relief' -%}A revered Ayurvedic balm rooted in ancient tradition, introduced to the market in 1934 after trials with traditional physicians in 1932.
+{%- when 'gold-medal-oil' -%}Uniquely formulated to ease rheumatic pains, blocked noses and stomach-aches, with a refreshing scent that suits hot days and nasal congestion.
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}A refreshing, soothing herbal inhaler made from 100% natural ingredients and proudly crafted in Thailand. Each bottle contains 8 ml of balm oil.
+{%- when 'ammeltz-yoko-yoko' -%}Specially formulated to deeply penetrate affected areas for long-lasting relief from shoulder stiffness and muscular aches. It works on hairy skin, joints and perspiration-prone areas without greasiness.
+{%- when 'radian-massage-cream' -%}A warming massage cream for sore muscles, painful backs and rheumatic pain.
+{%- when 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots' -%}Crafted to the highest standards in the USA. Infused with plant stem cells and yeast extracts, it intensely moisturises, adds glow and gently exfoliates for brighter, fresher-looking skin.
+{%- when 'luminex-nutrient-rich-glow-serum-nanocosmetic-formulation' -%}A nanocosmetic serum for radiant, supple, youthful-looking skin, enriched with vitamin C for brightness and radiance.
+{%- when 'zen-moiz-xl-deep-hydration-formula-galactomyces-shea-butter' -%}Galactomyces ferment filtrate and shea butter, combined for intense moisture on dry skin.
+{%- when 'nano-zenblock-light-anti-hairfall-solution' -%}An advanced anti-hairfall solution powered by nanotechnology.
+{%- when 'immortalix-advanced-peptide-formula-anti-aging-serum-axeon-marketing-india' -%}An advanced peptide serum with a nanosized structure and carrier complex, enriched with acetyl hexapeptide and acetyl octapeptide.
+{%- endcase -%}
+{%- when 'benefits' -%}{%- case product.handle -%}
+{%- when 'axe-oil' -%}Unique formula | Trusted for its effectiveness and purity.
+Versatile relief | For blocked nose, insect bites, muscular and stomach pains, colds, headaches and giddiness.
+{%- when 'axe-brand-red-flower-oil' -%}Effective relief | Specifically formulated for backaches and knee pain.
+Soothing warmth | Penetrating and stimulating properties enhance circulation on application.
+{%- when 'siddhalepa-balm-pain-relief' -%}Sore muscles | Soothes sports-related soreness such as muscle and bone aches.
+Colds and flu | Provides temporary relief.
+Everyday pains | Relieves common pains including toothaches and headaches.
+Rheumatic discomfort | Aids in alleviating it.
+{%- when 'gold-medal-oil' -%}Unique formulation | Specially crafted ingredients for effective relief.
+Fast relief | For blocked noses, muscular and stomach pains.
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}Dizziness and headache | Apply to the temples or the back of the head.
+Motion sickness | Inhale for relief.
+Stuffy nose | Clears airways and improves breathing.
+Insect bites | Soothes and calms.
+{%- when 'ammeltz-yoko-yoko' -%}Easy to reach | A modified bottle for hard-to-access areas like the back and hips.
+Versatile relief | For stiffness, muscular ache, joint pain, bruises, sprains, loin pain and chilblains.
+{%- when 'radian-massage-cream' -%}Acts where it hurts | For sore muscles, knotted muscles and backache, lower back, arm and leg pain, and strains.
+Warming sensation | With menthol, camphor and hot pepper extract.
+{%- when 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots' -%}Long lasting | 60 washes from one soap.
+Imported vitamin E | For dry skin.
+Natural ingredients | No paraben, no added preservative or petroleum.
+Advanced whitening formula | For a brighter, more even look.
+{%- when 'luminex-nutrient-rich-glow-serum-nanocosmetic-formulation' -%}Tyrosinase blocker | Reduces dark spots and evens out skin tone.
+Stem cell technology | With pomegranate stem cell extract.
+Safe and natural | Without toxic chemicals.
+{%- when 'zen-moiz-xl-deep-hydration-formula-galactomyces-shea-butter' -%}Ultra-light formula | Remarkably lightweight and non-greasy.
+Skin barrier repair | Strengthens the natural barrier to retain moisture.
+Nourishing ingredients | For dry, flaky skin.
+Silky smooth finish | Comfortable through the day, without heavy residue.
+{%- when 'nano-zenblock-light-anti-hairfall-solution' -%}DHT blocker | Blocks DHT, a hormone linked to hair thinning.
+Scalp health | Enhances blood flow to the scalp.
+Alpha reductase inhibitor | Blocks the enzyme contributing to hair loss.
+Stronger roots | Fortified with adenosine.
+{%- when 'immortalix-advanced-peptide-formula-anti-aging-serum-axeon-marketing-india' -%}Wrinkle reduction | Helps smooth the look of wrinkles.
+Improved skin texture | Smoother, more refined with regular use.
+Non-invasive | A gentle option without injections.
+{%- endcase -%}
+{%- when 'how_to_use' -%}{%- case product.handle -%}
+{%- when 'axe-oil' -%}Apply a few drops to the affected area and massage gently.
+For nasal congestion, use 2–3 drops on a handkerchief and inhale deeply.
+For stomach discomfort, apply to the navel and cover with a hot towel.
+{%- when 'axe-brand-red-flower-oil' -%}Apply generously to the affected area and massage as needed.
+{%- when 'siddhalepa-balm-pain-relief' -%}Foment the affected area with warm water using a cloth, then dry it.
+Gently massage the balm onto the skin, and bandage.
+Repeat two or three times daily.
+{%- when 'gold-medal-oil' -%}Apply 1–2 drops to affected areas and gently massage.
+For nasal congestion, use 2–3 drops on a handkerchief and inhale deeply.
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}Roll onto affected areas for colds, headaches, vertigo, muscular pains and insect bites.
+Inhale from the roller ball for relaxation and sensory revival.
+{%- when 'ammeltz-yoko-yoko' -%}Apply 2–3 times daily as needed.
+{%- when 'radian-massage-cream' -%}Check that the tube is intact, then press out a small amount of cream.
+Massage into the area of pain, up to three times a day.
+It is preferable to wash the area with hot water first, and to wash hands after use.
+{%- endcase -%}
+{%- when 'ingredients' -%}{%- case product.handle -%}
+{%- when 'axe-oil' -%}Nilgiri ka tel (eucalyptus oil)
+Pudina ka phool (menthol)
+Karpoor tel (camphor oil)
+Gandhapura tel (wintergreen oil)
+{%- when 'siddhalepa-balm-pain-relief' -%}Cinnamomum zeylanicum
+Cinnamomum camphora
+Eucalyptus globulus
+Cymbopogon nardus
+Pinus species
+Mentha arvensis
+{%- when 'gold-medal-oil' -%}Nilgiri ka tel (eucalyptus oil)
+Pudina ka phool (menthol)
+Karpoor tel (camphor oil)
+Gandhapura tel (wintergreen oil)
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}Menthol 67.41%
+Borneol 30.34%
+Camphor 2.25%
+{%- when 'radian-massage-cream' -%}Camphor
+Menthol
+Methyl salicylate
+Capsicum hot pepper extract
+{%- when 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots' -%}Plant stem cells
+Yeast extracts
+Vitamin E
+{%- when 'luminex-nutrient-rich-glow-serum-nanocosmetic-formulation' -%}Vitamin C
+Pomegranate stem cell extract
+{%- when 'zen-moiz-xl-deep-hydration-formula-galactomyces-shea-butter' -%}Galactomyces ferment filtrate
+Shea butter
+{%- when 'nano-zenblock-light-anti-hairfall-solution' -%}Pyrrolidinyl diaminopyrimidine oxide
+Acetyl tetrapeptide-3
+Adenosine
+{%- when 'immortalix-advanced-peptide-formula-anti-aging-serum-axeon-marketing-india' -%}Acetyl hexapeptide
+Acetyl octapeptide
+{%- endcase -%}
+{%- when 'ingredients_note' -%}{%- case product.handle -%}
+{%- when 'axe-oil' -%}As named on the store’s product images. The full formula is on the label.
+{%- when 'gold-medal-oil' -%}As named on the store’s product images. The full formula is on the label.
+{%- when 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots' -%}Key ingredients named on the store. The full list is on the pack.
+{%- when 'luminex-nutrient-rich-glow-serum-nanocosmetic-formulation' -%}Key ingredients named on the store. The full list is on the pack.
+{%- when 'zen-moiz-xl-deep-hydration-formula-galactomyces-shea-butter' -%}Key ingredients named on the store. The full list is on the pack.
+{%- when 'nano-zenblock-light-anti-hairfall-solution' -%}Key ingredients named on the store. The full list is on the pack.
+{%- when 'immortalix-advanced-peptide-formula-anti-aging-serum-axeon-marketing-india' -%}Key ingredients named on the store. The full list is on the pack.
+{%- endcase -%}
+{%- when 'cautions' -%}{%- case product.handle -%}
+{%- when 'siddhalepa-balm-pain-relief' -%}For external use only.
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}Keep out of children's reach.
+Avoid contact with eyes, nose and lips.
+Store away from direct sunlight at room temperature.
+{%- when 'ammeltz-yoko-yoko' -%}For external use only. Keep out of reach of children.
+Contains methyl salicylate; caution advised for patients on warfarin.
+Wash hands after use to prevent eye irritation. Avoid nostril application in children.
+Reactions may vary with usage quantity, temperature and humidity.
+Store below 30°C, away from direct sunlight and fire.
+{%- when 'radian-massage-cream' -%}For external use only. Avoid the eye area.
+Use under the supervision of a physician, especially if you use other remedies, as they may interact.
+{%- endcase -%}
+{%- when 'needs' -%}{%- case product.handle -%}
+{%- when 'axe-oil' -%}headache,blocked-nose,aching-muscles,insect-bites
+{%- when 'axe-brand-red-flower-oil' -%}aching-muscles
+{%- when 'siddhalepa-balm-pain-relief' -%}aching-muscles,headache
+{%- when 'gold-medal-oil' -%}headache,blocked-nose,aching-muscles
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}headache,blocked-nose,motion-sickness,insect-bites
+{%- when 'ammeltz-yoko-yoko' -%}aching-muscles
+{%- when 'radian-massage-cream' -%}aching-muscles
+{%- when 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots' -%}dull-skin,dry-skin
+{%- when 'luminex-nutrient-rich-glow-serum-nanocosmetic-formulation' -%}dull-skin
+{%- when 'zen-moiz-xl-deep-hydration-formula-galactomyces-shea-butter' -%}dry-skin
+{%- when 'nano-zenblock-light-anti-hairfall-solution' -%}hair-fall
+{%- when 'immortalix-advanced-peptide-formula-anti-aging-serum-axeon-marketing-india' -%}dull-skin
+{%- endcase -%}
+{%- endcase -%}
+{%- endif -%}

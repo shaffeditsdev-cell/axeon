@@ -1,0 +1,34 @@
+{% doc %}
+  How a product is dressed: "built-in image|is a photo|tint|ring colour|built-in hover image".
+  Metafields custom.tint and custom.glow win over the defaults below.
+  @param {object} product - Product
+  @example
+  {% render 'product-look', product: product %}
+{% enddoc %}
+{%- capture base -%}
+{%- case product.handle -%}
+{%- when 'axe-oil' -%}c-axe1|0|#d5ecdd|#0e9c52|axe5
+{%- when 'axe-brand-red-flower-oil' -%}c-red1|0|#f7d9cd|#d6361f|
+{%- when 'siddhalepa-balm-pain-relief' -%}c-sid1|0|#fbe7a1|#e2a400|sid4s
+{%- when 'gold-medal-oil' -%}c-gold1|0|#f3e2ae|#c99516|gold4
+{%- when 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler' -%}c-poy2|0|#cfeadb|#12934f|poy1
+{%- when 'ammeltz-yoko-yoko' -%}c-yoko1|0|#d3e0f6|#1d3f9b|yoko2
+{%- when 'radian-massage-cream' -%}c-rad1|0|#f3d5d3|#c8202b|rad4
+{%- when 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots' -%}c-pearl2|0|#dbe6cd|#4d7d45|pearl4
+{%- when 'luminex-nutrient-rich-glow-serum-nanocosmetic-formulation' -%}lum1|1|#dcdcdf|#8a8a94|lum2
+{%- when 'zen-moiz-xl-deep-hydration-formula-galactomyces-shea-butter' -%}zen1|1|#dcdcdf|#8a8a94|zen2
+{%- when 'nano-zenblock-light-anti-hairfall-solution' -%}nano1|1|#dcdcdf|#8a8a94|nano2
+{%- when 'immortalix-advanced-peptide-formula-anti-aging-serum-axeon-marketing-india' -%}imm1|1|#dcdcdf|#8a8a94|imm2
+{%- else -%}|1|#e4f2ea|#0e9c52|
+{%- endcase -%}
+{%- endcapture -%}
+{%- liquid
+  assign b = base | strip | split: '|'
+  assign tint = product.metafields.custom.tint.value | default: b[2]
+  assign glow = product.metafields.custom.glow.value | default: b[3]
+  assign photo = b[1]
+  if product.metafields.custom.cutout.value != blank
+    assign photo = '0'
+  endif
+-%}
+{{ b[0] }}|{{ photo }}|{{ tint }}|{{ glow }}|{{ b[4] }}

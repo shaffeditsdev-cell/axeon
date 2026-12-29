@@ -1,0 +1,20 @@
+{%- capture ph %}{% render 'article-handle', article: article %}{% endcapture -%}
+{%- assign ph = ph | strip -%}
+{%- assign p = all_products[ph] -%}
+<div class="wrap"><nav class="crumb" aria-label="{{ 'general.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>/<a href="{{ blog.url }}">{{ section.settings.blog_label | default: blog.title }}</a></nav></div>
+<div class="wrap two art" style="padding-bottom:clamp(64px,8vw,128px)"><article><h1 style="font-size:clamp(38px,4.6vw,70px)">{{ article.title }}</h1><p style="color:var(--soft);margin:18px 0 36px">{{ article.author }}, {{ article.published_at | date: '%b %d, %Y' }}</p><div class="prose">{{ article.content }}</div></article>{% if p != blank %}<aside>{% render 'product-card', product: p %}</aside>{% endif %}</div>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    {
+      "type": "text",
+      "id": "blog_label",
+      "label": "Name of the blog in the breadcrumb",
+      "default": "Journal"
+    }
+  ]
+}
+{% endschema %}

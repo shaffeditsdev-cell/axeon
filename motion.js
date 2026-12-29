@@ -27,15 +27,7 @@ const hero=()=>{const h=$(".hero");if(!h)return;slide($(".sl.on"));
  if(fine)h.addEventListener("pointermove",e=>gsap.to($(".sl.on .tilt",h),{rotationY:(e.clientX/innerWidth-.5)*22,rotationX:(.5-e.clientY/innerHeight)*11,x:(e.clientX/innerWidth-.5)*26,transformPerspective:1100,duration:1.1,overwrite:"auto"}))};
 
 /* ---- opening ---- */
-const intro=go=>{const el=$("#intro"),L=$(".in-logo"),im=$("img",L),t=$(".logo .lw").getBoundingClientRect(),c=$$("circle",el);gsap.set(".bar .logo",{autoAlpha:0});
- const f=im.getBoundingClientRect();const end=()=>{root.classList.remove("intro");el.remove();gsap.set(".bar .logo",{clearProps:"all"});["pointerdown","keydown","wheel"].forEach(x=>removeEventListener(x,skip))};
- const tl=gsap.timeline({onComplete:end});const skip=()=>tl.timeScale(4);["pointerdown","keydown","wheel"].forEach(x=>addEventListener(x,skip,{passive:true}));
- tl.from(c,{scale:0,transformOrigin:"50% 50%",duration:1.3,stagger:.1,ease:"expo.out"},0)
- .fromTo(im,{clipPath:"inset(0% 100% 0% 0%)",x:-18},{clipPath:"inset(0% 0% 0% 0%)",x:0,duration:.95,ease:"expo.inOut"},.15)
- .to(c,{scale:3.4,opacity:0,transformOrigin:"50% 50%",duration:1.1,stagger:.05,ease:"power2.in"},1.05)
- .to(L,{x:t.left+t.width/2-(f.left+f.width/2),y:t.top+t.height/2-(f.top+f.height/2),scale:t.width/f.width,duration:.95,ease:"expo.inOut"},1.2)
- .to(el,{backgroundColor:"rgba(4,48,31,0)",duration:.6,ease:"power1.inOut"},1.5)
- .add(()=>{root.classList.remove("intro");el.classList.add("out");go()},1.55)};
+const intro=go=>axeonIntro($("#intro"),{open:go});
 
 /* ---- sticky product story ---- */
 const show=()=>{const s=$("[data-show]");if(!s)return;const ch=$$(".show-ch",s),bg=$$(".show-bgs i",s),orb=$$(".show-orb li",s),box=$(".show .d-box"),btl=$(".show .d-btl"),drop=$(".drop",s),dots=$$(".show-dots i",s);

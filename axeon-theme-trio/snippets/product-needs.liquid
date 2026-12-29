@@ -1,0 +1,27 @@
+{% doc %}
+  Prints "yes" when a product is tagged with a need, or matches it by default.
+  @param {object} product - Product
+  @param {string} need - Need as a handle, e.g. blocked-nose
+  @example
+  {% render 'product-needs', product: product, need: 'headache' %}
+{% enddoc %}
+{%- liquid
+  assign hit = false
+  for tag in product.tags
+    assign h = tag | handleize
+    if h == need
+      assign hit = true
+    endif
+  endfor
+  unless hit
+    capture own
+      render 'product-field', product: product, key: 'needs'
+    endcapture
+    if own contains need
+      assign hit = true
+    endif
+  endunless
+  if hit
+    echo 'yes'
+  endif
+-%}

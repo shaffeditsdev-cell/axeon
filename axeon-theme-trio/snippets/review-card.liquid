@@ -1,0 +1,15 @@
+{% doc %}
+  One customer review.
+  @param {object} block - Review block
+  @example
+  {% render 'review-card', block: block %}
+{% enddoc %}
+{%- assign p = block.settings.product -%}
+<figure class="rc" {{ block.shopify_attributes }}>
+  <span class="stars" role="img" aria-label="{{ 'product.rated' | t: rating: block.settings.stars }}" style="--p:{{ block.settings.stars | times: 20 }}%"></span>
+  <blockquote>{{ block.settings.text | escape }}</blockquote>
+  <footer>
+    {%- if p != blank -%}{% render 'product-thumb', product: p %}{%- endif -%}
+    <div><b>{{ block.settings.author | escape }}</b>{% if p != blank %}<a href="{{ p.url }}">{{ p.title }}</a><br>{% endif %}{{ 'product.verified_buyer' | t: date: block.settings.date }}</div>
+  </footer>
+</figure>

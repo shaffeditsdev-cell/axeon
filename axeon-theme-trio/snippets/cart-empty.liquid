@@ -1,0 +1,6 @@
+{% doc %}
+  Empty cart message.
+  @example
+  {% render 'cart-empty' %}
+{% enddoc %}
+<div class="empty"><h3>{{ 'cart.empty' | t }}</h3><p>{{ 'cart.empty_text' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.shop_all' | t }}</a></div>

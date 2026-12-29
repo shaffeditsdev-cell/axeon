@@ -1,0 +1,147 @@
+{
+  "general": {
+    "menu": "Menu",
+    "main_nav": "Main",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "pages": "Pages",
+    "policies": "Policies",
+    "skip": "Skip to content",
+    "shop_all": "Shop all products",
+    "open_photo": "Open photo: {{ name }}",
+    "photo": "Photo",
+    "error": "Something went wrong. Please try again."
+  },
+  "home": {
+    "featured": "Featured products",
+    "see_all": "See all products",
+    "pause": "Pause slides",
+    "play": "Play slides",
+    "brands": "Brands we carry"
+  },
+  "product": {
+    "regular_price": "Regular price",
+    "save": "Save {{ percent }}%",
+    "save_up_to": "Save up to {{ percent }}%",
+    "off": "off",
+    "from": "From {{ price }}",
+    "rated": "Rated {{ rating }} out of 5",
+    "no_reviews": "No reviews yet",
+    "sold_out": "Sold out",
+    "choose_size": "Choose a size of {{ title }}",
+    "add_named": "Add {{ title }} to cart",
+    "add": "Add to cart",
+    "buy_now": "Buy now",
+    "size": "Size",
+    "details": "Full details",
+    "verified_buyer": "Verified buyer, {{ date }}",
+    "by": "{{ subtitle }}, by {{ maker }}",
+    "tax": "Tax and shipping are worked out at checkout.",
+    "points": "Earn {{ points }} points.",
+    "fewer": "One fewer",
+    "more": "One more",
+    "photo": "Photo {{ number }}",
+    "prev_photo": "Previous photo",
+    "next_photo": "Next photo",
+    "does": "What it does",
+    "how": "How to use it",
+    "inside": "What’s inside",
+    "good_to_know": "Good to know",
+    "no_ingredients": "The store does not list ingredients for this product. Please check the pack before use."
+  },
+  "cart": {
+    "title": "Your cart",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "view": "View cart",
+    "remove": "Remove",
+    "empty": "Your cart is empty",
+    "empty_text": "Start with a bottle for the medicine cabinet.",
+    "ship_left": "Add {{ amount }} more for free priority shipping on prepaid orders",
+    "ship_done": "Free priority shipping unlocked on prepaid orders",
+    "points": "You would earn {{ points }} loyalty points.",
+    "shipping_note": "Shipping is worked out at checkout."
+  },
+  "collection": {
+    "in_stock": "In stock",
+    "all_brands": "All brands",
+    "sort": "Sort",
+    "featured": "Featured",
+    "best_selling": "Best selling",
+    "low": "Price, low to high",
+    "high": "Price, high to low",
+    "apply": "Apply",
+    "nothing": "Nothing here with those filters",
+    "clear": "Clear filters",
+    "need_text": "Products whose own description mentions {{ need }}."
+  },
+  "search": {
+    "placeholder": "What are you looking for?",
+    "label": "Search products",
+    "nothing": "Nothing matches “{{ terms }}”. Try an ache, a brand or an ingredient.",
+    "for": "Results for “{{ terms }}”"
+  },
+  "blog": {
+    "all": "All articles"
+  },
+  "newsletter": {
+    "email": "Your email",
+    "subscribe": "Subscribe",
+    "thanks": "Thank you. You’re on the list.",
+    "error": "Please check the email address and try again."
+  },
+  "contact": {
+    "office": "Head office",
+    "phone": "Phone",
+    "email": "Email",
+    "maps": "Open in Maps",
+    "name": "Your name",
+    "your_email": "Your email",
+    "purpose": "Purpose",
+    "message": "Your message",
+    "send": "Send message",
+    "thanks": "Thank you. We’ll get back to you as soon as possible.",
+    "support": "Customer support"
+  },
+  "rewards": {
+    "spend": "If you spend (₹)",
+    "result_html": "You earn <b>{{ points }} points</b>, worth <b>{{ money }}</b> off a later order."
+  },
+  "404": {
+    "title": "We couldn’t find that page",
+    "text": "It may have moved."
+  },
+  "password": {
+    "label": "Store password",
+    "enter": "Enter",
+    "wrong": "That password isn’t right."
+  },
+  "gift_card": {
+    "title": "Your gift card",
+    "code": "Gift card code",
+    "balance": "Balance",
+    "expired": "This gift card has expired",
+    "shop": "Go to the store"
+  },
+  "hero3d": {
+    "stage": "Axe Brand Universal Oil bottle and box in 3D. Use the left and right arrow keys to turn the bottle.",
+    "moods": "See the ingredients",
+    "hint": "Drag to turn, tap to burst",
+    "pause": "Pause animation",
+    "play": "Play animation"
+  },
+  "hero3": {
+    "stage": "Axe Oil, Siang Pure Oil and Siddhalepa Balm in 3D. Use the left and right arrow keys to change product.",
+    "choose": "Choose a product",
+    "hint": "Swipe to switch, tap to spin",
+    "soon": "Coming soon",
+    "pause": "Pause animation",
+    "play": "Play animation"
+  }
+}

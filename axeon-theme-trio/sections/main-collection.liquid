@@ -1,0 +1,86 @@
+{%- liquid
+  assign rows = section.settings.chips | newline_to_br | split: '<br />'
+  assign title = collection.title
+  assign text = collection.description | strip_html
+  if collection.handle == 'all'
+    assign title = section.settings.all_title
+    assign text = section.settings.all_text
+  endif
+  if current_tags
+    assign title = current_tags.first
+    assign low = title | downcase
+    assign text = 'collection.need_text' | t: need: low
+  endif
+  assign here = collection.url
+-%}
+<div class="wrap" data-collection data-section="{{ section.id }}">
+<div class="ph1"><h1>{{ title }}</h1>{% if text != blank %}<p>{{ text }}</p>{% endif %}</div>
+<form class="flt" data-filters action="{{ request.path }}">
+  {%- for row in rows -%}{%- assign bits = row | split: '|' -%}{%- if bits.size > 1 -%}{%- assign to = bits[1] | strip -%}<a class="chip" style="display:inline-flex;align-items:center" href="{{ to }}"{% if to == here and current_tags == blank %} aria-current="page"{% endif %}>{{ bits[0] | strip }}</a>{%- endif -%}{%- endfor -%}
+  {%- if current_tags -%}<a class="chip" style="display:inline-flex;align-items:center" href="{{ request.path }}" aria-current="page">{{ title }}</a>{%- endif -%}
+  <div class="sp">
+  {%- for filter in collection.filters -%}
+    {%- if filter.param_name == 'filter.v.availability' -%}
+      {%- assign fv = filter.values.first -%}
+      <button type="button" class="chip" data-stock aria-pressed="{{ fv.active }}">{{ 'collection.in_stock' | t }}</button><input type="hidden" name="{{ fv.param_name }}" value="{{ fv.value }}"{% unless fv.active %} disabled{% endunless %}>
+    {%- elsif filter.type == 'list' -%}
+      <select name="{{ filter.param_name }}" aria-label="{{ filter.label | escape }}"><option value="">{% if filter.param_name == 'filter.p.vendor' %}{{ 'collection.all_brands' | t }}{% else %}{{ filter.label }}{% endif %}</option>{% for fv in filter.values %}<option value="{{ fv.value | escape }}"{% if fv.active %} selected{% endif %}>{{ fv.label }}</option>{% endfor %}</select>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign sort = collection.sort_by | default: collection.default_sort_by -%}
+  <select name="sort_by" aria-label="{{ 'collection.sort' | t }}">
+    {%- for o in collection.sort_options -%}{%- case o.value -%}
+      {%- when 'manual' -%}<option value="manual"{% if sort == o.value %} selected{% endif %}>{{ 'collection.featured' | t }}</option>
+      {%- when 'best-selling' -%}<option value="best-selling"{% if sort == o.value %} selected{% endif %}>{{ 'collection.best_selling' | t }}</option>
+      {%- when 'price-ascending' -%}<option value="price-ascending"{% if sort == o.value %} selected{% endif %}>{{ 'collection.low' | t }}</option>
+      {%- when 'price-descending' -%}<option value="price-descending"{% if sort == o.value %} selected{% endif %}>{{ 'collection.high' | t }}</option>
+      {%- when sort -%}<option value="{{ o.value }}" selected>{{ o.name }}</option>
+    {%- endcase -%}{%- endfor -%}
+  </select>
+  <noscript><button class="btn">{{ 'collection.apply' | t }}</button></noscript>
+  </div>
+</form>
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="grid" id="grid">
+  {%- for product in collection.products -%}{% render 'product-card', product: product %}
+  {%- else -%}<div class="empty" style="grid-column:1/-1"><h3>{{ 'collection.nothing' | t }}</h3><a class="btn" href="{{ request.path }}">{{ 'collection.clear' | t }}</a></div>
+  {%- endfor -%}
+</div>
+<div id="pages">{% render 'pagination', paginate: paginate %}</div>
+{%- endpaginate -%}
+</div><div class="sec"></div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "chips",
+      "label": "Collection buttons",
+      "info": "One per line: Label | /collections/handle"
+    },
+    {
+      "type": "text",
+      "id": "all_title",
+      "label": "Title of the all-products page",
+      "default": "All products"
+    },
+    {
+      "type": "text",
+      "id": "all_text",
+      "label": "Text of the all-products page",
+      "default": "Medicated oils, herbal balms and skincare, imported and supplied by Axeon."
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "default": 24,
+      "min": 8,
+      "max": 48,
+      "step": 4
+    }
+  ]
+}
+{% endschema %}

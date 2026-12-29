@@ -1,0 +1,24 @@
+{% doc %}
+  Handle of the product an article is about, worked out from its title.
+  @param {object} article - Article
+  @example
+  {% render 'article-handle', article: article %}
+{% enddoc %}
+{%- liquid
+  assign t = article.title | downcase
+  if t contains 'ammeltz'
+    echo 'ammeltz-yoko-yoko'
+  elsif t contains 'pearl' or t contains 'skin'
+    echo 'pearl-biomaculate-soap-skin-lightening-fade-dark-spots'
+  elsif t contains 'gold'
+    echo 'gold-medal-oil'
+  elsif t contains 'hong thai'
+    echo 'poy-sian-pim-saen-cotton-balm-oil-herbal-inhaler'
+  elsif t contains 'joint'
+    echo 'axe-brand-red-flower-oil'
+  elsif t contains 'headache'
+    echo 'siddhalepa-balm-pain-relief'
+  else
+    echo 'axe-oil'
+  endif
+-%}

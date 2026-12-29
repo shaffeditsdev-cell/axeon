@@ -1,0 +1,209 @@
+{%- liquid
+  assign shop_links = section.blocks | where: 'type', 'shop_link'
+  assign company_links = section.blocks | where: 'type', 'company_link'
+  assign top_links = section.blocks | where: 'type', 'top_link'
+  assign drawer_links = section.blocks | where: 'type', 'drawer_link'
+  assign need_rows = settings.needs | newline_to_br | split: '<br />'
+-%}
+<header class="bar">
+  <div class="wrap">
+    <button type="button" class="ico menu" data-open="nav" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+    <nav aria-label="{{ 'general.main_nav' | t }}">
+      {%- if shop_links.size > 0 -%}<button type="button" class="nb" data-drop="shop" aria-expanded="false" aria-controls="d-shop">{{ section.settings.shop_label }}{% render 'icon', name: 'down' %}</button>{%- endif -%}
+      {%- if company_links.size > 0 -%}<button type="button" class="nb" data-drop="company" aria-expanded="false" aria-controls="d-company">{{ section.settings.company_label }}{% render 'icon', name: 'down' %}</button>{%- endif -%}
+      {%- for block in top_links -%}<a href="{{ block.settings.link }}"{% if request.path == block.settings.link %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.title }}</a>{%- endfor -%}
+    </nav>
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- render 'picture', image: section.settings.logo, asset: section.settings.logo_asset, class: 'ld', alt: '', eager: true -%}
+      {%- render 'picture', image: section.settings.logo_light, asset: section.settings.logo_light_asset, class: 'lw', alt: '', eager: true -%}
+    </a>
+    <div class="tools">
+      <button type="button" class="ico" data-open="search" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}<a class="ico acc" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'user' %}</a>{%- endif -%}
+      <button type="button" class="ico" data-open="cart" aria-label="{{ 'general.cart' | t }}">{% render 'icon', name: 'bag' %}<span class="n">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></button>
+    </div>
+  </div>
+  {%- if shop_links.size > 0 -%}
+  <div class="drop-p" id="d-shop"><div class="wrap mg">
+    <ul class="mg-c">{% for block in shop_links %}<li style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}><a href="{{ block.settings.link }}" data-peek="{{ forloop.index0 }}">{{ block.settings.title }}{% render 'icon', name: 'r' %}</a></li>{% endfor %}</ul>
+    <div class="mg-n" style="--i:3"><h3>{{ section.settings.need_heading }}</h3><ul>
+      {%- for row in need_rows -%}{%- assign bits = row | split: '|' -%}{%- assign name = bits[0] | strip -%}{%- if name != blank -%}<li><a href="{{ routes.all_products_collection_url }}/{{ name | handleize }}">{{ name }}</a></li>{%- endif -%}{%- endfor -%}
+    </ul></div>
+    <div class="mg-p" aria-hidden="true">{% for block in shop_links %}<span class="{% if forloop.first %}on{% endif %}" style="--t:{{ block.settings.tint }}">{% render 'picture', image: block.settings.image, asset: block.settings.image_asset, small: true, alt: '' %}</span>{% endfor %}</div>
+  </div></div>
+  {%- endif -%}
+  {%- if company_links.size > 0 -%}
+  <div class="drop-p" id="d-company"><div class="wrap mc"><ul>{% for block in company_links %}<li style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}><a href="{{ block.settings.link }}"><b>{{ block.settings.title }}</b>{{ block.settings.text }}</a></li>{% endfor %}</ul></div></div>
+  {%- endif -%}
+</header>
+<aside class="dr l" id="nav" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}">
+  <header><h2>{{ 'general.menu' | t }}</h2><button type="button" class="ico" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'x' %}</button></header>
+  <div class="bd">
+    {%- if section.settings.drawer_menu != blank -%}
+      {%- for link in section.settings.drawer_menu.links -%}<a href="{{ link.url }}" style="--i:{{ forloop.index0 }}">{{ link.title }}</a>{%- endfor -%}
+    {%- else -%}
+      {%- assign was_small = false -%}
+      {%- for block in drawer_links -%}
+        {%- if block.settings.small and was_small == false -%}<br>{%- assign was_small = true -%}{%- endif -%}
+        <a href="{{ block.settings.link }}"{% if block.settings.small %} class="s"{% endif %} style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.title }}</a>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "logo_asset",
+      "label": "Built-in image name",
+      "info": "Used when no image is picked."
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_light",
+      "label": "Light logo, over the homepage banner"
+    },
+    {
+      "type": "text",
+      "id": "logo_light_asset",
+      "label": "Built-in image name",
+      "info": "Used when no image is picked."
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Shop menu label",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
+      "id": "need_heading",
+      "label": "Heading of the need list",
+      "default": "Shop by need"
+    },
+    {
+      "type": "text",
+      "id": "company_label",
+      "label": "Company menu label",
+      "default": "Company"
+    },
+    {
+      "type": "link_list",
+      "id": "drawer_menu",
+      "label": "Mobile menu",
+      "info": "Leave empty to use the mobile link blocks."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shop_link",
+      "name": "Shop dropdown link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Medicated oils"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Built-in image name",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "color",
+          "id": "tint",
+          "label": "Tint",
+          "default": "#f3e2ae"
+        }
+      ]
+    },
+    {
+      "type": "company_link",
+      "name": "Company dropdown link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Our story"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "top_link",
+      "name": "Top bar link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Journal"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "drawer_link",
+      "name": "Mobile menu link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Shop all"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "small",
+          "label": "Small link",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{% doc %}
+  Page links.
+  @param {object} paginate - Paginate object
+  @example
+  {% render 'pagination', paginate: paginate %}
+{% enddoc %}
+{%- if paginate.pages > 1 -%}
+<nav class="pgs" aria-label="{{ 'general.pages' | t }}">
+  {%- if paginate.previous -%}<a class="ico" href="{{ paginate.previous.url }}" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'l' %}</a>{%- endif -%}
+  {%- for part in paginate.parts -%}{%- if part.is_link -%}<a class="chip" href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page or part.title == '…' -%}<span class="chip" aria-current="page">{{ part.title }}</span>{%- else -%}<span class="chip" aria-current="page">{{ part.title }}</span>{%- endif -%}{%- endfor -%}
+  {%- if paginate.next -%}<a class="ico" href="{{ paginate.next.url }}" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'r' %}</a>{%- endif -%}
+</nav>
+{%- endif -%}

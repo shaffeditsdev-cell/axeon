@@ -1,0 +1,19 @@
+{%- render 'page-head', title: section.settings.heading -%}
+<div class="wrap jg" style="padding-bottom:clamp(64px,8vw,128px)">
+{%- for c in collections limit: 50 -%}{%- if c.products_count > 0 -%}{%- assign p = c.products.first -%}{%- capture look %}{% render 'product-look', product: p %}{% endcapture -%}{%- assign look = look | strip | split: '|' -%}
+<a class="jc" href="{{ c.url }}"><div class="pic{% if look[1] == '1' %} ph{% endif %}" style="--t:{{ look[2] }}">{% render 'product-img', product: p, small: true, alt: '' %}</div><h3>{{ c.title }}</h3></a>{%- endif -%}{%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Collections"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{%- assign journal = section.settings.blog -%}
+{%- if journal != blank and journal.articles_count > 0 -%}
+<section class="sec wrap"><div class="head"><h2>{{ section.settings.heading }}</h2><a class="lnk" href="{{ journal.url }}">{{ 'blog.all' | t }}</a></div><div class="jg">
+{%- if section.blocks.size > 0 -%}{%- for block in section.blocks -%}{%- if block.settings.article != blank -%}{% render 'article-card', article: block.settings.article %}{%- endif -%}{%- endfor -%}
+{%- else -%}{%- for article in journal.articles limit: 3 -%}{% render 'article-card', article: article %}{%- endfor -%}{%- endif -%}
+</div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Journal cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From the journal"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Article"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Journal cards"
+    }
+  ]
+}
+{% endschema %}

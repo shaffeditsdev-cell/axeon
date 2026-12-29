@@ -1,0 +1,286 @@
+{%- liquid
+  assign p = section.settings.product
+  assign first = p.selected_or_first_available_variant
+-%}
+{%- if section.blocks.size > 0 -%}
+<section class="show" data-show style="--n:{{ section.blocks.size }}" aria-label="{{ p.title | escape }}"><div class="show-pin">
+<div class="show-bgs" aria-hidden="true">{% for block in section.blocks %}<i style="background:{{ block.settings.bg }}"></i>{% endfor %}</div>
+<div class="wrap show-in"><div class="show-txt">
+{%- for block in section.blocks -%}
+  {%- assign x = block.settings -%}
+  <div class="show-ch" data-kind="{{ block.type }}" {{ block.shopify_attributes }}><h2>{{ x.heading }}</h2><p>{{ x.text }}</p>
+  {%- case block.type -%}
+  {%- when 'ingredients' -%}
+    <ul class="show-list">{% for i in (1..4) %}{% assign k = 'name' | append: i %}{% assign k2 = 'text' | append: i %}{% assign ki = 'image' | append: i %}{% assign ka = ki | append: '_asset' %}{% if x[k] != blank %}<li>{% render 'picture', image: x[ki], asset: x[ka], alt: '' %}<b>{{ x[k] }}</b>{{ x[k2] }}</li>{% endif %}{% endfor %}</ul>
+  {%- when 'buy' -%}
+    {%- if p != blank -%}
+    <div class="szs" role="group" aria-label="{{ 'product.size' | t }}">{% for v in p.variants %}<button type="button" class="chip sz" data-show-size="{{ v.id }}" data-price="{% render 'money', amount: v.price %}" data-label="{{ v.title | escape }}" aria-pressed="{% if v.id == first.id %}true{% else %}false{% endif %}" {% unless v.available %}disabled{% endunless %}>{{ v.title }}</button>{% endfor %}</div>
+    <div class="show-buy"><span class="pr" id="show-pr">{% render 'money', amount: first.price %}</span><button type="button" class="btn" data-magnet data-add="{{ first.id }}" id="show-add"{% unless first.available %} disabled{% endunless %}>{{ 'product.add' | t }}</button><a class="lnk" href="{{ p.url }}">{{ 'product.details' | t }}</a></div>
+    {%- endif -%}
+  {%- endcase -%}
+  </div>
+{%- endfor -%}
+</div>
+<div class="show-obj" aria-hidden="true">{% render 'rings', size: 'min(120vw,860px)' %}<div class="tilt"><div class="show-sz">{% render 'duo', box: section.settings.box, bottle: section.settings.bottle, box_asset: section.settings.box_asset, bottle_asset: section.settings.bottle_asset, low: true %}<svg class="drop" viewBox="0 0 40 56"><path d="M20 2c8 14 17 23 17 34a17 17 0 01-34 0C3 25 12 16 20 2z" fill="#0e9c52" fill-opacity=".85"/><path d="M11 37a9 9 0 008 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+<ul class="show-orb">
+{%- for block in section.blocks -%}{%- if block.type == 'ingredients' -%}{%- assign x = block.settings -%}{% for i in (1..4) %}{% assign k = 'name' | append: i %}{% assign k2 = 'text' | append: i %}{% assign ki = 'image' | append: i %}{% assign ka = ki | append: '_asset' %}{% if x[k] != blank %}<li>{% render 'picture', image: x[ki], asset: x[ka], alt: '' %}<span><b>{{ x[k] }}</b>{{ x[k2] }}</span></li>{% endif %}{% endfor %}{%- endif -%}{%- endfor -%}
+</ul></div></div>
+<div class="show-dots" aria-hidden="true">{% for block in section.blocks %}<i></i>{% endfor %}</div></div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product story",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "The scroll animation needs all four chapters: opening, ingredients, drop and buy. With fewer, the section shows as a still layout."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "box",
+      "label": "Box, transparent"
+    },
+    {
+      "type": "text",
+      "id": "box_asset",
+      "label": "Built-in image name",
+      "info": "Used when no image is picked."
+    },
+    {
+      "type": "image_picker",
+      "id": "bottle",
+      "label": "Bottle, transparent"
+    },
+    {
+      "type": "text",
+      "id": "bottle_asset",
+      "label": "Built-in image name",
+      "info": "Used when no image is picked."
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Opening",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Opening"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Background",
+          "default": "#d5ecdd"
+        }
+      ]
+    },
+    {
+      "type": "ingredients",
+      "name": "Ingredients",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Ingredients"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Background",
+          "default": "#d5ecdd"
+        },
+        {
+          "type": "header",
+          "content": "Ingredient 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image1_asset",
+          "label": "Built-in image name",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "text",
+          "id": "name1",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "text1",
+          "label": "Second line"
+        },
+        {
+          "type": "header",
+          "content": "Ingredient 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image2_asset",
+          "label": "Built-in image name",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "text",
+          "id": "name2",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "text2",
+          "label": "Second line"
+        },
+        {
+          "type": "header",
+          "content": "Ingredient 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image3",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image3_asset",
+          "label": "Built-in image name",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "text",
+          "id": "name3",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "text3",
+          "label": "Second line"
+        },
+        {
+          "type": "header",
+          "content": "Ingredient 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "image4",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image4_asset",
+          "label": "Built-in image name",
+          "info": "Used when no image is picked."
+        },
+        {
+          "type": "text",
+          "id": "name4",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "text4",
+          "label": "Second line"
+        }
+      ]
+    },
+    {
+      "type": "drop",
+      "name": "Drop",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Drop"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Background",
+          "default": "#d5ecdd"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "name": "Buy",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Buy"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Background",
+          "default": "#d5ecdd"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product story",
+      "blocks": [
+        {
+          "type": "chapter"
+        },
+        {
+          "type": "ingredients"
+        },
+        {
+          "type": "drop"
+        },
+        {
+          "type": "buy"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
